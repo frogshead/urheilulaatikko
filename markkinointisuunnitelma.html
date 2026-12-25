@@ -1,0 +1,219 @@
+<!doctype html>
+<title>Urheilulaatikon markkinointisuunnitelma</title>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --paper:#141a1f;
+  --paper-raised:#1b2227;
+  --ink:#e7e4db;
+  --ink-soft:#a9b0b6;
+  --ink-faint:#707a81;
+  --rule:#2d3640;
+  --rule-strong:#3c4650;
+  --accent:#7bb8d4;
+  --accent-ink:#9ccbe3;
+  --accent-soft:#1d2d33;
+  --brass:#d6a260;
+  --brass-soft:#2c2419;
+  --good:#7bbf9c;
+  --good-soft:#1c2a24;
+  --bad:#d98f80;
+  --bad-soft:#2d2120;
+  --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 10px 26px -14px rgba(0,0,0,0.6);
+}
+*{box-sizing:border-box;}
+html{ color-scheme: dark; }
+body{ background:var(--paper); color:var(--ink); font-family:'IBM Plex Sans', system-ui, sans-serif; line-height:1.56; -webkit-font-smoothing:antialiased; }
+::selection{ background:var(--accent-soft); }
+a{ color:var(--accent-ink); }
+h1,h2,h3{ font-family:'Spectral', Georgia, serif; text-wrap:balance; color:var(--ink); font-weight:600; }
+
+.page{ max-width:860px; margin:0 auto; padding:3.2rem 1.5rem 5rem; }
+
+.masthead{ border-top:3px solid var(--ink); border-bottom:1px solid var(--rule-strong); padding:1.4rem 0 1.8rem; margin-bottom:2.6rem; }
+.eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--brass); display:flex; justify-content:space-between; gap:1rem; margin-bottom:0.9rem; }
+.masthead h1{ font-size:2.1rem; line-height:1.16; margin:0 0 0.5rem; letter-spacing:-0.01em; }
+.masthead .sub{ font-size:1.03rem; color:var(--ink-soft); max-width:640px; margin:0; }
+.masthead .meta{ margin-top:1.1rem; font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--ink-faint); display:flex; gap:1.4rem; flex-wrap:wrap; }
+
+.tldr{ background:var(--paper-raised); border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:3px; padding:1.3rem 1.5rem; margin:0 0 2.8rem; box-shadow:var(--shadow); }
+.tldr p.lbl{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 0.7rem; }
+.tldr ul{ margin:0; padding-left:1.2rem; }
+.tldr li{ margin-bottom:0.55rem; }
+.tldr li:last-child{ margin-bottom:0; }
+
+section{ margin-bottom:3rem; }
+.section-label{ font-family:'IBM Plex Mono', monospace; font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--brass); border-bottom:1px solid var(--rule-strong); padding-bottom:0.5rem; margin-bottom:1.2rem; display:flex; justify-content:space-between; }
+h2{ font-size:1.42rem; margin:0 0 0.9rem; }
+h3{ font-size:1.08rem; margin:1.5rem 0 0.6rem; color:var(--accent-ink); }
+p{ margin:0 0 1rem; max-width:70ch; }
+.lede{ color:var(--ink-soft); max-width:64ch; }
+
+.open{ display:inline-flex; align-items:center; gap:0.35rem; font-family:'IBM Plex Mono', monospace; font-size:0.65rem; letter-spacing:0.06em; text-transform:uppercase; padding:0.15rem 0.5rem; border-radius:99px; background:var(--brass-soft); color:var(--brass); white-space:nowrap; }
+.open::before{ content:"●"; font-size:0.6rem; }
+
+.tablewrap{ overflow-x:auto; margin:1.1rem 0 1.6rem; border:1px solid var(--rule); border-radius:4px; }
+table{ border-collapse:collapse; width:100%; min-width:560px; font-size:0.86rem; }
+th,td{ padding:0.6rem 0.8rem; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top; }
+thead th{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); background:var(--paper-raised); white-space:nowrap; }
+tbody tr:last-child td{ border-bottom:none; }
+tbody tr:hover{ background:var(--accent-soft); }
+td.num, th.num{ font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+.riskgrid{ display:grid; grid-template-columns:1fr; gap:0.8rem; margin:1.2rem 0; }
+@media (min-width:640px){ .riskgrid{ grid-template-columns:1fr 1fr; } }
+.riskcard{ border:1px solid var(--rule); border-radius:4px; padding:0.9rem 1rem; background:var(--paper-raised); }
+.riskcard .sev{ font-family:'IBM Plex Mono', monospace; font-size:0.64rem; letter-spacing:0.06em; text-transform:uppercase; padding:0.1rem 0.45rem; border-radius:99px; margin-bottom:0.5rem; display:inline-block; }
+.sev.a{ background:var(--good-soft); color:var(--good); }
+.sev.b{ background:var(--brass-soft); color:var(--brass); }
+.sev.c{ background:var(--bad-soft); color:var(--bad); }
+.riskcard h4{ font-family:'IBM Plex Sans', sans-serif; font-size:0.92rem; margin:0 0 0.35rem; font-weight:600; }
+.riskcard p{ font-size:0.84rem; color:var(--ink-soft); margin:0; }
+
+.roadmap{ margin:1.3rem 0 1.8rem; border-left:2px solid var(--rule-strong); padding-left:1.3rem; display:flex; flex-direction:column; gap:1.1rem; }
+.rstep{ position:relative; }
+.rstep::before{ content:""; position:absolute; left:-1.74rem; top:0.25rem; width:9px; height:9px; border-radius:50%; background:var(--accent); border:2px solid var(--paper); box-shadow:0 0 0 2px var(--accent); }
+.rstep .when{ font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-faint); }
+.rstep h4{ font-family:'IBM Plex Sans', sans-serif; font-size:0.95rem; margin:0.15rem 0 0.3rem; }
+.rstep p{ font-size:0.86rem; color:var(--ink-soft); margin:0; }
+
+.checklist{ list-style:none; margin:1.2rem 0; padding:0; display:flex; flex-direction:column; gap:0.6rem; }
+.checklist li{ display:flex; gap:0.7rem; align-items:flex-start; font-size:0.9rem; }
+.checklist .box{ flex:0 0 auto; width:16px; height:16px; border:1.5px solid var(--rule-strong); border-radius:3px; margin-top:0.15rem; }
+
+footer{ border-top:1px solid var(--rule); padding-top:1.2rem; margin-top:2rem; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
+
+@media (prefers-reduced-motion: no-preference){ section{ animation:rise 0.4s ease-out both; } }
+@keyframes rise{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+</style>
+
+<div class="page">
+
+  <div class="masthead">
+    <div class="eyebrow"><span>Urheilulaatikko — sisäinen suunnitelma</span><span>Markkinointi</span></div>
+    <h1>Lisää toistoja omaehtoiseen harjoitteluun — viesti, joka myy</h1>
+    <p class="sub">Markkinoinnin kärki ei ole lukkoteknologia vaan harjoittelumäärä: kun välineet ovat saatavilla ja niitä on useampia, toistoja tulee enemmän. Suhdemyynti ja ensimmäinen pilotti kantavat koko alkuvaiheen.</p>
+    <div class="meta"><span>19.12.2026</span><span>Pohjana: toimintasuunnitelma 23.11.2026</span><span>Tila: luonnos</span></div>
+  </div>
+
+  <div class="tldr">
+    <p class="lbl">Yhteenveto</p>
+    <ul>
+      <li><strong>Pääviesti on harjoittelumäärä, ei lukko.</strong> Omaehtoinen harjoittelu on halvin tapa nostaa suomalaisen urheilun tasoa — mutta se edellyttää, että välineisiin pääsee käsiksi ja niitä on riittävästi. Useampi pallo = enemmän toistoja, ei hakureissuja.</li>
+      <li><strong>Toinen viesti on vapaaehtoisten työtaakka.</strong> Seuratoimijat ovat yleensä vapaaehtoisia; avainten ja koodien jakaminen on ylimääräistä häsläämistä, joka poistuu kokonaan.</li>
+      <li><strong>Pääkanava on suhdemyynti, ei mainonta.</strong> Seurat ja kunnat ovat kapeita, suhdevetoisia yleisöjä — paras tuotto tulee suorasta yhteydenotosta ja referenssitarinasta, ei maksetusta näkyvyydestä.</li>
+      <li><strong>PKKU on ensimmäinen pilottikohde.</strong> Juuri (1.11.2026) kolmen seuran fuusiosta syntynyt, n. 1800 pelaajan seura — hyvä hetki yhtenäistää välinehallintaa, mutta pilotti kannattaa rajata yhteen joukkueeseen fuusiologistiikan keskellä.</li>
+      <li><strong>PR/tarina-kulma on halpa ja aito:</strong> avoimen lähdekoodin, täysin offline-toimivan lukon tarina kiinnostaa maker-yhteisöjä ja paikallismediaa ilman mainosbudjettia.</li>
+      <li><strong>Budjetti on pieni alkuvaiheessa</strong> — pääpaino ajassa ja suhteissa, ei rahassa.</li>
+    </ul>
+  </div>
+
+  <section id="tavoitteet">
+    <div class="section-label"><span>01 — Tavoitteet</span><span>Mittarit per kvartaali</span></div>
+    <h2>Mitä onnistuminen näyttää seuraavan vuoden aikana</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Ajankohta</th><th>Tavoite</th><th>Mittari</th></tr></thead>
+        <tbody>
+          <tr><td>Q1 2027</td><td>Ensikontakti ja sopimus PKKU:n kanssa</td><td class="num">1 pilottisopimus</td></tr>
+          <tr><td>Q2 2027</td><td>Pilotti asennettuna, ensimmäinen case study</td><td class="num">1 julkaistu case</td></tr>
+          <tr><td>Q2 2027</td><td>Todennettu vaikutus omaehtoiseen harjoitteluun</td><td class="num">avaukset/vko, käyttäjien määrä</td></tr>
+          <tr><td>2027 loppuun</td><td>Ensimmäiset maksavat seura-asiakkaat</td><td class="num">3–5 seuraa</td></tr>
+          <tr><td>2027 loppuun</td><td>Ensimmäinen kuntakeskustelu kynnysarvon alla</td><td class="num">1 kuntapilotti</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Jatkuvat mittarit: tapaamispyynnöt/kk, mediaosumat, verkkosivun yhteydenottolomakkeen konversiot.</p>
+  </section>
+
+  <section id="viestit">
+    <div class="section-label"><span>02 — Kohderyhmät ja viestit</span><span>Neljä yleisöä, neljä kipupistettä</span></div>
+    <h2>Sama tuote, neljä eri syytä ostaa</h2>
+    <p class="lede">Pelaaja ja valmentaja eivät ole ostajia, mutta he ovat ne, jotka tuovat tarpeen esiin seurassa — siksi heidän viestinsä kannattaa olla valmiina.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Kohderyhmä</th><th>Kipupiste</th><th>Pääviesti</th></tr></thead>
+        <tbody>
+          <tr><td>Pelaaja / omaehtoinen treenaaja</td><td>Varasto kiinni silloin kun ehtisi treenata</td><td>Treenaa milloin haluat, omalla koodilla — ei odottelua kenenkään aikatauluja</td></tr>
+          <tr><td>Valmentaja</td><td>Yksi pallo per treeni = vähän toistoja</td><td>Useampi pallo laatikossa moninkertaistaa toistot — ei hakureissuja harjoituksen aikana</td></tr>
+          <tr><td>Seuran vapaaehtoiset / toiminnanjohtaja</td><td>Avainten ja koodien jakaminen, perässä juokseminen</td><td>Pääsy jäsenyyden perusteella — ei avaimia jaettavana, ei koodeja vaihdettavana</td></tr>
+          <tr><td>Kunnat</td><td>Välinelainaus sidottu henkilökuntaan ja aukioloaikoihin</td><td>Liikuntapalvelu ympärivuorokautiseksi ilman lisähenkilöstöä</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Missio, joka kannattaa sanoa ääneen</h3>
+    <p>Kaiken yläpuolella on yksi tavoite: <strong>nostaa suomalaisen urheilun tasoa</strong>. Ratkaiseva ero tehdään omaehtoisissa treenitunneissa, ei ohjatuissa — ja juuri ne tunnit ovat tällä hetkellä kiinni siitä, kenellä on avain. Tämä kannattaa sanoa suoraan sekä seuroille, kunnille että medialle: se erottaa tuotteen lukkotarjoajasta ja tekee siitä urheilun kehitystuotteen.</p>
+  </section>
+
+  <section id="kanavat">
+    <div class="section-label"><span>03 — Kanavat</span><span>Ei maksettua mediaa alkuun</span></div>
+    <h2>Suhteet ja tarina, ei mainosbudjetti</h2>
+    <div class="riskgrid">
+      <div class="riskcard"><span class="sev a">Ensisijainen</span><h4>Suora yhteydenotto &amp; suhdemyynti</h4><p>Toiminnanjohtajat, liikuntapäälliköt — henkilökohtainen tapaaminen ja pilottitarjous.</p></div>
+      <div class="riskcard"><span class="sev a">Ensisijainen</span><h4>PR / tarina medialle</h4><p>Kulma on "miten saadaan suomalaiset nuoret treenaamaan enemmän omaehtoisesti", ei lukkoteknologia — tämä kiinnostaa urheilu- ja paikallismediaa ilman mainosbudjettia.</p></div>
+      <div class="riskcard"><span class="sev b">Toissijainen</span><h4>Suomisport-yhteistyö</h4><p>Co-marketing-mahdollisuus, koska integraatio alentaa seurojen käyttöönottokynnystä.</p></div>
+      <div class="riskcard"><span class="sev b">Toissijainen</span><h4>Lajiliittojen piiritapahtumat</h4><p>Palloliiton ja Urheiluliiton alueelliset tilaisuudet — paikka tavata useita seuroja kerralla.</p></div>
+      <div class="riskcard"><span class="sev c">Pilotin jälkeen</span><h4>Paikallismedia</h4><p>Keski-Uusimaa-lehti PKKU-pilotin julkistukseen — paikallinen uutiskulma valmiina.</p></div>
+      <div class="riskcard"><span class="sev c">Pilotin jälkeen</span><h4>Verkkosivu ja yhteydenottolomake</h4><p><code>markkinointisivut.html</code> — pilottihaku ja hinnoittelu näkyville ensimmäisten kontaktien tueksi.</p></div>
+    </div>
+  </section>
+
+  <section id="pkku">
+    <div class="section-label"><span>04 — PKKU-pilotti</span><span>Viestinnän kärki</span></div>
+    <h2>Fuusio on sekä mahdollisuus että ajoitusriski</h2>
+    <p>Pallokerho Keski-Uusimaa syntyi 1.11.2026 kolmen seuran (Keravan Pallo-75, Tuusulan Palloseura, vanha PKKU) fuusiosta, n. 1800 pelaajaa. Ensikontakti: <strong>toiminnanjohtaja Teemu Lehtomäki</strong> (teemu.lehtomaki@pkku.fi).</p>
+    <div class="riskgrid">
+      <div class="riskcard"><span class="sev a">Etu</span><h4>"Nyt on hetki yhtenäistää"</h4><p>Kolme entistä erillistä seuraa yhdistävät varastoja ja käytäntöjä juuri nyt — luonteva pitch-kulma.</p></div>
+      <div class="riskcard"><span class="sev c">Riski</span><h4>Fuusiologistiikka vie huomion</h4><p>Organisaatio on kiireinen — pilotti kannattaa rajata yhteen joukkueeseen/kenttään, ei koko seuraan.</p></div>
+      <div class="riskcard"><span class="sev a">Etu</span><h4>Käyttää jo myclubia</h4><p>pkku.myclub.fi — sama alusta jota projektin identiteetti-integraatio tavoittelee, suoraan demottavissa.</p></div>
+    </div>
+  </section>
+
+  <section id="kalenteri">
+    <div class="section-label"><span>05 — Sisältökalenteri</span><span>Seuraavat 6 kuukautta</span></div>
+    <h2>Pilotti ensin, tarina vasta sen jälkeen</h2>
+    <div class="roadmap">
+      <div class="rstep"><div class="when">Joulu 2026 / tammi 2027</div><h4>Ensikontakti PKKU:hun, verkkosivu julkaistuksi</h4><p>Teemu Lehtomäelle rajattu pilottiehdotus; <code>markkinointisivut.html</code> tuotantoon.</p></div>
+      <div class="rstep"><div class="when">Helmikuu 2027</div><h4>Pilottisopimus ja asennus</h4><p>Yksi joukkue/kenttä, matala kynnys, ei pitkäaikaissitoumusta.</p></div>
+      <div class="rstep"><div class="when">Maalis–huhtikuu 2027</div><h4>Pilotin seuranta</h4><p>Käyttökokemukset, mahdolliset tekniset löydökset kerätään ennen julkaisua.</p></div>
+      <div class="rstep"><div class="when">Toukokuu 2027</div><h4>Case study + lehdistötiedote</h4><p>Keski-Uusimaa-lehdelle ja kotimaiselle maker/tekniikkamedialle.</p></div>
+      <div class="rstep"><div class="when">Kesä 2027</div><h4>Ensimmäinen kuntakontaktikierros</h4><p>Hyödyntäen valmista case studya ja referenssiä.</p></div>
+    </div>
+  </section>
+
+  <section id="budjetti">
+    <div class="section-label"><span>06 — Budjetti</span><span>Ajassa, ei rahassa</span></div>
+    <h2>Pieni alkubudjetti, PR-painotteinen malli</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Kohde</th><th class="num">Arvio</th></tr></thead>
+        <tbody>
+          <tr><td>Verkkosivu + domain (urheilulaatikko.fi)</td><td class="num">~50–100 €/v + käyttöönotto</td></tr>
+          <tr><td>Esitemateriaali / roll-up messuille</td><td class="num">300–600 €</td></tr>
+          <tr><td>Messu-/tapahtumaosallistuminen</td><td class="num">200–500 €/tapahtuma</td></tr>
+          <tr><td>Maksettu mainonta</td><td class="num">0 € (ei alkuvaiheessa)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><span class="open">avoin</span> Lopullinen budjetti vahvistetaan kun yhtiö on perustettu ja ensimmäinen kierros rahoitusta/omaa pääomaa tiedossa.</p>
+  </section>
+
+  <section id="avoimet">
+    <div class="section-label"><span>07 — Avoimet päätökset</span><span>Tarvitaan seuraavaksi</span></div>
+    <h2>Mitä pitää päättää ennen pilotin käynnistystä</h2>
+    <ul class="checklist">
+      <li><span class="box"></span><span>Tarkka pyyntö ja ajoitus PKKU:n ensikontaktiin</span></li>
+      <li><span class="box"></span><span>Domain <code>urheilulaatikko.fi</code> rekisteröinti ja verkkosivun julkaisu tuotantoon</span></li>
+      <li><span class="box"></span><span>Budjetin vahvistus yhtiön perustamisen jälkeen</span></li>
+      <li><span class="box"></span><span>Kuka kirjoittaa ja lähettää lehdistötiedotteen Keski-Uusimaa-lehdelle</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Urheilulaatikko · markkinointisuunnitelman luonnos</span>
+    <span>Ei lopullinen, ei julkinen jakelumateriaali</span>
+  </footer>
+
+</div>

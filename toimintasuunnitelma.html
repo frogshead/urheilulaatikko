@@ -1,0 +1,448 @@
+<!doctype html>
+<title>Urheilulaatikko Oy — toimintasuunnitelma</title>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --paper:#f6f3ec;
+  --paper-raised:#fbf9f4;
+  --ink:#1e2a35;
+  --ink-soft:#56636f;
+  --ink-faint:#8b94a0;
+  --rule:#dcd4c3;
+  --rule-strong:#c7bca4;
+  --accent:#2f6e8e;
+  --accent-ink:#1f5674;
+  --accent-soft:#e3ecee;
+  --brass:#a9702f;
+  --brass-soft:#f1e4d1;
+  --good:#3f7a5c;
+  --good-soft:#e3eee7;
+  --bad:#9a4b3f;
+  --bad-soft:#f3e4e0;
+  --shadow: 0 1px 2px rgba(30,42,53,0.06), 0 8px 24px -12px rgba(30,42,53,0.12);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141a1f; --paper-raised:#1b2227; --ink:#e7e4db; --ink-soft:#a9b0b6;
+    --ink-faint:#707a81; --rule:#2d3640; --rule-strong:#3c4650; --accent:#7bb8d4;
+    --accent-ink:#9ccbe3; --accent-soft:#1d2d33; --brass:#d6a260; --brass-soft:#2c2419;
+    --good:#7bbf9c; --good-soft:#1c2a24; --bad:#d98f80; --bad-soft:#2d2120;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141a1f; --paper-raised:#1b2227; --ink:#e7e4db; --ink-soft:#a9b0b6;
+  --ink-faint:#707a81; --rule:#2d3640; --rule-strong:#3c4650; --accent:#7bb8d4;
+  --accent-ink:#9ccbe3; --accent-soft:#1d2d33; --brass:#d6a260; --brass-soft:#2c2419;
+  --good:#7bbf9c; --good-soft:#1c2a24; --bad:#d98f80; --bad-soft:#2d2120;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+}
+
+*{box-sizing:border-box;}
+body{ background:var(--paper); color:var(--ink); font-family:'IBM Plex Sans', system-ui, sans-serif; line-height:1.56; -webkit-font-smoothing:antialiased; }
+::selection{ background:var(--accent-soft); }
+a{ color:var(--accent-ink); }
+h1,h2,h3{ font-family:'Spectral', Georgia, serif; text-wrap:balance; color:var(--ink); font-weight:600; }
+
+.shell{ display:grid; grid-template-columns:1fr; max-width:1040px; margin:0 auto; }
+@media (min-width:860px){ .shell{ grid-template-columns:230px minmax(0,1fr); gap:2.5rem; align-items:start; } }
+
+/* ---- nav ---- */
+nav.toc{
+  position:sticky; top:1.5rem;
+  padding:1.3rem 0 0;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.76rem;
+}
+nav.toc .label{ letter-spacing:0.1em; text-transform:uppercase; color:var(--brass); margin-bottom:0.8rem; }
+nav.toc ol{ list-style:none; margin:0; padding:0; counter-reset:toc; }
+nav.toc li{ counter-increment:toc; margin-bottom:0.55rem; }
+nav.toc a{ color:var(--ink-soft); text-decoration:none; display:flex; gap:0.5rem; }
+nav.toc a::before{ content: counter(toc, decimal-leading-zero); color:var(--ink-faint); }
+nav.toc a:hover{ color:var(--accent-ink); }
+@media (max-width:859px){ nav.toc{ display:none; } }
+
+.page{ padding:3.2rem 1.5rem 5rem; min-width:0; }
+
+/* ---- masthead ---- */
+.masthead{ border-top:3px solid var(--ink); border-bottom:1px solid var(--rule-strong); padding:1.4rem 0 1.8rem; margin-bottom:2.6rem; }
+.eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--brass); display:flex; justify-content:space-between; gap:1rem; margin-bottom:0.9rem; }
+.masthead h1{ font-size:2.05rem; line-height:1.16; margin:0 0 0.5rem; letter-spacing:-0.01em; }
+.masthead .sub{ font-size:1.03rem; color:var(--ink-soft); max-width:640px; margin:0; }
+.masthead .meta{ margin-top:1.1rem; font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--ink-faint); display:flex; gap:1.4rem; flex-wrap:wrap; }
+
+.tldr{ background:var(--paper-raised); border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:3px; padding:1.3rem 1.5rem; margin:0 0 2.8rem; box-shadow:var(--shadow); }
+.tldr p.lbl{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 0.7rem; }
+.tldr ul{ margin:0; padding-left:1.2rem; }
+.tldr li{ margin-bottom:0.55rem; }
+.tldr li:last-child{ margin-bottom:0; }
+
+section{ margin-bottom:3rem; scroll-margin-top:1.2rem; }
+.section-label{ font-family:'IBM Plex Mono', monospace; font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--brass); border-bottom:1px solid var(--rule-strong); padding-bottom:0.5rem; margin-bottom:1.2rem; display:flex; justify-content:space-between; }
+h2{ font-size:1.42rem; margin:0 0 0.9rem; }
+h3{ font-size:1.08rem; margin:1.5rem 0 0.6rem; color:var(--accent-ink); }
+p{ margin:0 0 1rem; max-width:70ch; }
+.lede{ color:var(--ink-soft); max-width:64ch; }
+
+/* open-item flag */
+.open{ display:inline-flex; align-items:center; gap:0.35rem; font-family:'IBM Plex Mono', monospace; font-size:0.65rem; letter-spacing:0.06em; text-transform:uppercase; padding:0.15rem 0.5rem; border-radius:99px; background:var(--brass-soft); color:var(--brass); white-space:nowrap; }
+.open::before{ content:"●"; font-size:0.6rem; }
+
+.tablewrap{ overflow-x:auto; margin:1.1rem 0 1.6rem; border:1px solid var(--rule); border-radius:4px; }
+table{ border-collapse:collapse; width:100%; min-width:560px; font-size:0.86rem; }
+th,td{ padding:0.6rem 0.8rem; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top; }
+thead th{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-soft); background:var(--paper-raised); white-space:nowrap; }
+tbody tr:last-child td{ border-bottom:none; }
+tbody tr:hover{ background:var(--accent-soft); }
+td.num, th.num{ font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+/* tier cards */
+.tiers{ display:grid; grid-template-columns:1fr; gap:1rem; margin:1.3rem 0 1.8rem; }
+@media (min-width:640px){ .tiers{ grid-template-columns:repeat(3,1fr); } }
+.tier{ border:1px solid var(--rule); border-radius:6px; padding:1.2rem 1.1rem; background:var(--paper-raised); box-shadow:var(--shadow); display:flex; flex-direction:column; }
+.tier .name{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:0.4rem; }
+.tier .price{ font-family:'Spectral', serif; font-size:1.7rem; font-weight:600; margin-bottom:0.2rem; }
+.tier .price small{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-faint); font-weight:400; }
+.tier p{ font-size:0.86rem; color:var(--ink-soft); margin-bottom:0.7rem; }
+.tier ul{ margin:0; padding-left:1.1rem; font-size:0.84rem; color:var(--ink-soft); }
+.tier li{ margin-bottom:0.3rem; }
+.tier.highlight{ border-color:var(--accent); border-width:1.5px; }
+
+.gap, .risk, .calc{ border-radius:4px; padding:1.2rem 1.4rem; margin:1.4rem 0; border:1px solid var(--rule-strong); }
+.gap{ background:var(--brass-soft); }
+.calc{ background:var(--accent-soft); }
+.risk{ background:var(--bad-soft); }
+.gap p.lbl, .calc p.lbl, .risk p.lbl{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; margin:0 0 0.5rem; }
+.gap p.lbl{ color:var(--brass); } .calc p.lbl{ color:var(--accent-ink); } .risk p.lbl{ color:var(--bad); }
+.gap p:last-child, .calc p:last-child, .risk p:last-child{ margin-bottom:0; }
+
+.calc .line{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono', monospace; font-size:0.84rem; padding:0.25rem 0; border-bottom:1px dashed var(--rule-strong); }
+.calc .line:last-child{ border-bottom:none; font-weight:600; padding-top:0.5rem; }
+.calc .line span:last-child{ font-variant-numeric:tabular-nums; }
+
+.riskgrid{ display:grid; grid-template-columns:1fr; gap:0.8rem; margin:1.2rem 0; }
+@media (min-width:640px){ .riskgrid{ grid-template-columns:1fr 1fr; } }
+.riskcard{ border:1px solid var(--rule); border-radius:4px; padding:0.9rem 1rem; background:var(--paper-raised); }
+.riskcard .sev{ font-family:'IBM Plex Mono', monospace; font-size:0.64rem; letter-spacing:0.06em; text-transform:uppercase; padding:0.1rem 0.45rem; border-radius:99px; margin-bottom:0.5rem; display:inline-block; }
+.sev.high{ background:var(--bad-soft); color:var(--bad); }
+.sev.med{ background:var(--brass-soft); color:var(--brass); }
+.sev.low{ background:var(--good-soft); color:var(--good); }
+.riskcard h4{ font-family:'IBM Plex Sans', sans-serif; font-size:0.92rem; margin:0 0 0.35rem; font-weight:600; }
+.riskcard p{ font-size:0.84rem; color:var(--ink-soft); margin:0; }
+
+/* roadmap */
+.roadmap{ margin:1.3rem 0 1.8rem; border-left:2px solid var(--rule-strong); padding-left:1.3rem; display:flex; flex-direction:column; gap:1.2rem; }
+.rstep{ position:relative; }
+.rstep::before{ content:""; position:absolute; left:-1.74rem; top:0.25rem; width:9px; height:9px; border-radius:50%; background:var(--accent); border:2px solid var(--paper); box-shadow:0 0 0 2px var(--accent); }
+.rstep.done::before{ background:var(--good); box-shadow:0 0 0 2px var(--good); }
+.rstep .when{ font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-faint); }
+.rstep h4{ font-family:'IBM Plex Sans', sans-serif; font-size:0.95rem; margin:0.15rem 0 0.3rem; }
+.rstep p{ font-size:0.86rem; color:var(--ink-soft); margin:0; }
+
+.checklist{ list-style:none; margin:1.2rem 0; padding:0; display:flex; flex-direction:column; gap:0.6rem; }
+.checklist li{ display:flex; gap:0.7rem; align-items:flex-start; font-size:0.9rem; }
+.checklist .box{ flex:0 0 auto; width:16px; height:16px; border:1.5px solid var(--rule-strong); border-radius:3px; margin-top:0.15rem; }
+
+footer{ border-top:1px solid var(--rule); padding-top:1.2rem; margin-top:2rem; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-faint); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
+
+@media (prefers-reduced-motion: no-preference){ section{ animation:rise 0.4s ease-out both; } }
+@keyframes rise{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+</style>
+
+<div class="shell">
+  <nav class="toc">
+    <div class="label">Sisällys</div>
+    <ol>
+      <li><a href="#liikeidea">Liikeidea</a></li>
+      <li><a href="#asiakkaat">Kohdeasiakkaat</a></li>
+      <li><a href="#hinnoittelu">Ansaintamalli</a></li>
+      <li><a href="#kannattavuus">Kannattavuus</a></li>
+      <li><a href="#kilpailuedut">Kilpailuedut</a></li>
+      <li><a href="#yhtio">Yhtiörakenne</a></li>
+      <li><a href="#toiminnot">Toiminnot</a></li>
+      <li><a href="#riskit">Riskit</a></li>
+      <li><a href="#tiekartta">Tiekartta</a></li>
+      <li><a href="#avoimet">Avoimet päätökset</a></li>
+    </ol>
+  </nav>
+
+  <div class="page">
+
+    <div class="masthead">
+      <div class="eyebrow"><span>Urheilulaatikko Oy — luonnos</span><span>Toimintasuunnitelma</span></div>
+      <h1>Kuukausivuokrattu, offline-lukittu urheiluvälinekaappi seuroille ja kunnille</h1>
+      <p class="sub">Kolmiportainen vuokramalli — lukitus, laatikko, täysin varusteltu lajipaketti — jolla urheiluseurat ja kuntien liikuntatoimi saavat miehittämättömän välinevarauksen ilman omaa alkuinvestointia.</p>
+      <div class="meta"><span>23.11.2026</span><span>Pohjana: lukkomarkkinakatsaus 22.11.2026</span><span>Tila: luonnos, täytetään yhdessä</span></div>
+    </div>
+
+    <div class="tldr">
+      <p class="lbl">Yhteenveto</p>
+      <ul>
+        <li><strong>Tuote on kolmiportainen kuukausivuokra</strong>: pelkkä lukitus asiakkaan omaan kaappiin, lukittu vaneriarkku, tai lajikohtaisesti varusteltu täysi paketti (esim. jalkapallo: pallot + tötsät; yleisurheilu: kuulat + keihäät).</li>
+        <li><strong>Kaksi asiakasryhmää, kaksi ostologiikkaa.</strong> Seurat päättävät nopeasti ja pienellä budjetilla; kunnat kilpailuttavat ja niiden sopimusten yhteisarvo voi ylittää julkisten hankintojen 60 000 € kansallisen kynnysarvon — vaikuttaa suoraan myyntiprosessiin kuntapuolella.</li>
+        <li><strong>Hinnoittelu on vielä laskennallinen luonnos</strong> — perustuu dokumentoituun laatikon materiaalikustannukseen (60–90 €) ja arvioituun elektroniikka/lukko-kustannukseen, ei vielä vahvistettuihin tilaushintoihin.</li>
+        <li><strong>Kilpailuetu on jo kartoitettu</strong> aiemmassa markkinakatsauksessa: ei yksikään löydetty kilpailija yhdistä täysin offline-toimintaa, avointa lähdekoodia ja DIY-hintaluokkaa.</li>
+      </ul>
+    </div>
+
+    <section id="liikeidea">
+      <div class="section-label"><span>01 — Liikeidea</span><span>Kolme vuokratasoa</span></div>
+      <h2>Vuokramalli poistaa asiakkaan alkuinvestoinnin</h2>
+      <p class="lede">Sen sijaan että seura tai kunta ostaisi laitteiston, se vuokraa kokonaisuuden kuukausimaksulla — Urheilulaatikko Oy omistaa laitteiston, vastaa huollosta ja (Taso 3:lla) välineiden kunnosta/uusimisesta.</p>
+
+      <div class="tiers">
+        <div class="tier">
+          <div class="name">Taso 1 — Lukko</div>
+          <div class="price">19–29 €<small>/kk</small></div>
+          <p>Lukitusjärjestelmä asennettuna asiakkaan omaan olemassa olevaan varastoon/kaappiin.</p>
+          <ul>
+            <li>TOTP-näppäimistö + rele + kontrolleri</li>
+            <li>Ei omaa laatikkoa — ei materiaalikustannusta</li>
+            <li>PIN-koodit seuran jäsenrekisteristä</li>
+          </ul>
+        </div>
+        <div class="tier highlight">
+          <div class="name">Taso 2 — Laatikko</div>
+          <div class="price">39–59 €<small>/kk</small></div>
+          <p>Oma lukittava vesivaneriarkku (100×50×50 cm) valmiiksi asennetulla lukituksella.</p>
+          <ul>
+            <li>Kaikki Tason 1 sisältäen</li>
+            <li>Sään kestävä IP68-näppäimistö, säänkestävä kotelo</li>
+            <li>Ei vaadi valmista rakennetta asiakkaalta</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <div class="name">Taso 3 — Varusteltu paketti</div>
+          <div class="price">69–129 €<small>/kk</small></div>
+          <p>Taso 2 + lajikohtaiset välineet, kunnossapito ja uusiminen sisältyy.</p>
+          <ul>
+            <li>Jalkapallo: pallot + tötsät</li>
+            <li>Yleisurheilu: kuulat + keihäät</li>
+            <li>Hinta riippuu lajin välinearvosta</li>
+          </ul>
+        </div>
+      </div>
+      <p><span class="open">avoin</span> Hintahaarukat ovat laskennallinen lähtökohta (ks. <a href="#hinnoittelu">Ansaintamalli</a>), ei vahvistettu tarjoushinta.</p>
+    </section>
+
+    <section id="asiakkaat">
+      <div class="section-label"><span>02 — Kohdeasiakkaat</span><span>Seurat ja kunnat</span></div>
+      <h2>Kaksi ostajaa, kaksi myyntiprosessia</h2>
+
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Ominaisuus</th><th>Urheiluseurat</th><th>Kunnat / liikuntatoimi</th></tr></thead>
+          <tbody>
+            <tr><td>Päätöksenteko</td><td>Nopea, hallitus/toiminnanjohtaja</td><td>Hidas, usein kilpailutusvelvoite</td></tr>
+            <tr><td>Budjetti per sopimus</td><td>Pieni, kausiluonteinen</td><td>Suurempi, useamman kaapin kokonaisuus</td></tr>
+            <tr><td>Tunnistus</td><td>Suoraan jäsenrekisteristä (Suomisport/myclub)</td><td>Kuntalainen/asukas, erillinen tunnistusratkaisu</td></tr>
+            <tr><td>Hankintalaki</td><td>Ei koske</td><td class="num">Kynnysarvo 60 000 € / sopimuskausi</td></tr>
+            <tr><td>Myynnin kynnys</td><td>Matala — yksi kauppa riittää pilotiksi</td><td>Korkea — pilotti usein ensin yhdellä kaapilla ilman kilpailutusta</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gap">
+        <p class="lbl">Huomio kuntamyyntiin</p>
+        <p>Julkisten hankintojen kansallinen kynnysarvo tavara- ja palveluhankinnoille on <strong>60 000 €</strong> (ALV 0 %), laskettuna koko sopimuskauden arvioidulle arvolle. Usean kaapin monivuotinen vuokrasopimus kunnan kanssa ylittää tämän helposti — silloin kunnan on kilpailutettava hankinta avoimesti, ellei kyseessä ole yksittäinen pilotti yhdellä tai muutamalla kaapilla. Myyntistrategian kannattaa tähdätä ensin pieneen, kynnysarvon alle jäävään pilottiin yhden kunnan kanssa.</p>
+      </div>
+    </section>
+
+    <section id="hinnoittelu">
+      <div class="section-label"><span>03 — Ansaintamalli</span><span>Laskennallinen luonnos</span></div>
+      <h2>Hinta kattaa laitteiston takaisinmaksun, huollon ja katteen</h2>
+      <p class="lede">Alla on esimerkkilaskelma Tason 2 (Laatikko) hinnoittelulle tunnettujen ja arvioitujen kustannusten pohjalta. Tarkoitus ei ole lyödä lukkoon hintaa, vaan näyttää mistä osista se koostuu — ja mitkä osat <span class="open">avoin</span> vielä tarvitsevat oikeita lukuja.</p>
+
+      <div class="calc">
+        <p class="lbl">Esimerkkilaskelma — Taso 2, 36 kk sopimus</p>
+        <div class="line"><span>Laatikon materiaali (vesivaneri, rimat, kiinnitys, tiivistys — dokumentoitu)</span><span>60–90 €</span></div>
+        <div class="line"><span>Lukko + näppäimistö + salpa + kontrolleri <span class="open">avoin</span></span><span>~70–120 € (arvio)</span></div>
+        <div class="line"><span>ESP32-C6 + tasomuunnin + rele + johdotus <span class="open">avoin</span></span><span>~15–25 € (arvio)</span></div>
+        <div class="line"><span>Kokoonpanotyö <span class="open">avoin</span></span><span>? €/kpl</span></div>
+        <div class="line"><span>Laitteisto yhteensä, arvio</span><span>~150–250 €</span></div>
+        <div class="line"><span>Takaisinmaksu 36 kk:ssa</span><span>~4–7 €/kk</span></div>
+        <div class="line"><span>+ huolto, hosting (totp-server), vakuutus <span class="open">avoin</span></span><span>? €/kk</span></div>
+        <div class="line"><span>+ kate</span><span>? €/kk</span></div>
+        <div class="line"><span>→ Taso 2, esimerkki</span><span>39–59 €/kk</span></div>
+      </div>
+
+      <p>Taso 1 jättää laatikon materiaalikustannuksen pois (asiakkaan oma kaappi), Taso 3 lisää lajikohtaisten välineiden hankinta- ja kunnossapitokustannuksen — nämä <span class="open">avoin</span> tarvitsevat lajikohtaisen välinelistan ja -hinnan, jotta kate voidaan laskea samalla tavalla.</p>
+    </section>
+
+    <section id="kannattavuus">
+      <div class="section-label"><span>04 — Kannattavuus</span><span>Omistajan palkkatavoite: 3000 €/kk netto</span></div>
+      <h2>3000 € nettoa vaatii karkeasti 130–150 Taso 2 -asiakasta</h2>
+      <p class="lede">Neljä laskentavaihetta nettopalkkatavoitteesta myyntitavoitteeseen. Kaikki väliarvot ovat <span class="open">avoin</span>-tasoisia arvioita — tarkoitus on näyttää mistä luku koostuu, ei antaa lopullista totuutta.</p>
+
+      <div class="calc">
+        <p class="lbl">Vaihe 1–2: nettopalkka → yhtiön kokonaiskustannus</p>
+        <div class="line"><span>Tavoite: nettopalkka</span><span>3 000 €/kk</span></div>
+        <div class="line"><span>→ bruttopalkka (keskikunta, ei kirkollisveroa) <span class="open">avoin</span></span><span>~4 100–4 300 €/kk</span></div>
+        <div class="line"><span>+ lakisääteiset sivukulut ~20,5 %</span><span>~850–880 €/kk</span></div>
+        <div class="line"><span>→ Yhtiön kuukausikustannus pelkästä palkasta</span><span>~5 000–5 200 €/kk</span></div>
+      </div>
+
+      <div class="gap">
+        <p class="lbl">Huomio: YEL voi muuttaa laskelmaa</p>
+        <p>Yllä oleva olettaa normaalin työntekijän TyEL-sivukulut (~17,1 % työnantaja + 7,3 % työntekijä, lisäksi sairausvakuutus/tapaturma/ryhmähenki). Jos omistat yhtiöstä yli 50 % itse tai perheen kanssa ja toimit siinä johtavassa asemassa, sinulla on todennäköisesti <strong>YEL</strong> (24,4 % itse asettamastasi työtulosta, uudelle yrittäjälle 22 % alennus ensimmäiset 48 kk → 19,03 %) <strong>TyEL:n sijaan</strong> — tämä siirtää osan maksusta pois yhtiön palkanmaksun sivukuluista omaksi, erilliseksi YEL-laskuksi. Lopputulos on samaa suuruusluokkaa, mutta tarkka setup kannattaa varmistaa tilitoimistolta ennen kuin luku lyödään lukkoon.</p>
+      </div>
+
+      <div class="calc">
+        <p class="lbl">Vaihe 3–4: kuukausikustannus → tarvittava asiakasmäärä</p>
+        <div class="line"><span>Taso 2 -hinta (keskiarvo)</span><span>~49 €/kk</span></div>
+        <div class="line"><span>− arvioitu kate-COGS (laite amortisoituna 36 kk + hosting + huoltovaraus) <span class="open">avoin</span></span><span>~10–15 €/kk</span></div>
+        <div class="line"><span>→ kate per sopimus</span><span>~34–39 €/kk</span></div>
+        <div class="line"><span>→ Taso 2 -sopimuksia tarvitaan <em>vain</em> palkan kattamiseksi</span><span>~130–150 kpl</span></div>
+      </div>
+
+      <p>Blendattu valikoima (osa Taso 3:a paremmalla katteella, ~99 €/kk, arviolta ~59 €/kk kate) laskisi tarvittavaa asiakasmäärää karkeasti ~110–120:een — mutta Taso 3:n kate riippuu täysin <span class="open">avoin</span>-tasoisesta lajikohtaisten välineiden kustannuksesta (ks. <a href="#avoimet">avoimet päätökset</a>).</p>
+
+      <div class="risk">
+        <p class="lbl">Tärkein havainto</p>
+        <p>130–150 aktiivista sopimusta kattaa <em>vain omistajan palkan</em> — ei kirjanpitoa, markkinointia, vakuutuksia, palvelininfran ylläpitoa eikä mahdollisia muita työntekijöitä. Todellinen myyntitavoite 3 000 €:n nettopalkkaan on siis korkeampi kuin tämä luku, ja ensimmäisinä kuukausina (ennen ~100+ asiakkaan skaalaa) palkka jää todennäköisesti tätä pienemmäksi tai yrittäjä rahoittaa alkuvaiheen muulla tulolla.</p>
+      </div>
+    </section>
+
+    <section id="kilpailuedut">
+      <div class="section-label"><span>05 — Kilpailuedut</span><span>Ks. lukkomarkkinakatsaus</span></div>
+      <h2>Tyhjä nurkka markkinassa pätee myös vuokramallina</h2>
+      <p>Aiemmin tehty markkinakatsaus kartoitti kilpailukentän: kulutuslukot (igloohome, Noke) vaativat pilvitilin ja/tai erillisen kuukausimaksun koodien hallintaan; Suomen kiinteistölukitus (iLOQ, Abloy Pulse) hinnoittelee satoja euroja per piste; kuntien välinelainaamot toimivat yhä kirjastokortilla. Vuokramalli vahvistaa tätä etua kahdella tavalla:</p>
+      <div class="riskgrid">
+        <div class="riskcard">
+          <span class="sev low">Etu</span>
+          <h4>Ei alkuinvestointia asiakkaalle</h4>
+          <p>Seura tai kunta ei osta laitteistoa — tämä poistaa hankintapäätöksen suurimman esteen, erityisesti pienille seuroille.</p>
+        </div>
+        <div class="riskcard">
+          <span class="sev low">Etu</span>
+          <h4>Toimii ilman nettiyhteyttä lukolla</h4>
+          <p>Kilpailijoista vain kalliit kiinteistöratkaisut (iLOQ, Abloy) ja teolliset näppäimistöt (Schlage, DKS) ovat täysin offline — kumpikaan ei ole vuokrattavissa kuukausimaksulla tähän kokoluokkaan.</p>
+        </div>
+        <div class="riskcard">
+          <span class="sev low">Etu</span>
+          <h4>Valmis tunnistusintegraatio</h4>
+          <p>Keycloak-pohjainen kirjautuminen mahdollistaa PIN:n myöntämisen suoraan seuran jäsenrekisteristä (Suomisport/myclub) — kilpailijoilla ei tätä integraatiota ole.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="yhtio">
+      <div class="section-label"><span>06 — Yhtiörakenne</span><span>Oy</span></div>
+      <h2>Osakeyhtiö, perusvaatimukset tiedossa</h2>
+      <p>Perustamisen muotovaatimukset on käyty läpi erikseen: perustamissopimus + yhtiöjärjestys, osakepääoma voi olla 0 €, hallitus vähintään 1 jäsen (+ varajäsen jos alle 3), ilmoitus YTJ.fi:ssä 300–400 €. Avoinna on kuka perustaa ja millä omistusosuuksilla.</p>
+      <ul class="checklist">
+        <li><span class="box"></span><span><span class="open">avoin</span> Perustajat ja omistusosuudet</span></li>
+        <li><span class="box"></span><span><span class="open">avoin</span> Hallituksen kokoonpano</span></li>
+        <li><span class="box"></span><span><span class="open">avoin</span> Osakepääoman suuruus (voi olla 0 €) ja ketkä merkitsevät osakkeita</span></li>
+      </ul>
+    </section>
+
+    <section id="toiminnot">
+      <div class="section-label"><span>07 — Toiminnot</span><span>Tuotanto, huolto, IT</span></div>
+      <h2>Mitä yhtiö tekee itse käsillä olevan tilanteen mukaan</h2>
+      <h3>Tuotanto / kokoonpano</h3>
+      <p>Laatikon kokoamisohje ja ostoslista on olemassa (<code>plywood-box/laatikko-ohje-ja-ostoslista.md</code>) — 11-vaiheinen käsityöprosessi. <span class="open">avoin</span>: kokoonpano omin käsin alkuvaiheessa vai alihankintana skaalatessa.</p>
+      <h3>Huolto</h3>
+      <p>Valepohja on suunniteltu irrotettavaksi työkaluitta huoltoa varten (patterin vaihto, elektroniikan tarkastus) — tämä tukee etäpäivystystä: paikan päälle mennään vain kun jotain pitää oikeasti vaihtaa.</p>
+      <h3>IT / palvelinalusta</h3>
+      <p><code>totp-server</code> on jo rakennettu Keycloak-autentikoinnin päälle. Tuotantokäytössä tarvitaan: isännöinti (oma vai pilvi), varmuuskopiointi salaisuuksista, ja SLA-päätös — kuinka nopeasti palvelinkatko vaikuttaa asiakkaaseen (huom: lukko itse toimii offline, vain uuden PIN:n generointi vaatii palvelinta).</p>
+    </section>
+
+    <section id="riskit">
+      <div class="section-label"><span>08 — Riskit</span><span>Tekniset ja liiketoiminnalliset</span></div>
+      <h2>Tunnetut avoimet kohdat, ei arvailtuja</h2>
+      <div class="riskgrid">
+        <div class="riskcard">
+          <span class="sev high">Korkea</span>
+          <h4>Releen 12V-tasomuunnos suunnittelematta</h4>
+          <p>Dokumentoitu avoin kohta (<code>lock-client/README.md</code>): salvan ohjauspiiri ESP32:n ja 12V-releen välillä ei ole vielä suunniteltu. Estää sarjatuotannon ennen ratkaisua.</p>
+        </div>
+        <div class="riskcard">
+          <span class="sev med">Keski</span>
+          <h4>Wiegand-koodauksen oletukset vahvistamatta oikealla laitteella</h4>
+          <p><code>core::wiegand::decode_frame</code>:n nibble-formaatti on testattu emulaattorissa, ei oikealla LUCKING DOOR -näppäimistöllä oikealla signaalilla GPIO2/3:lla.</p>
+        </div>
+        <div class="riskcard">
+          <span class="sev med">Keski</span>
+          <h4>Komponenttien hinta ja saatavuus AliExpressistä</h4>
+          <p>Lukko ja näppäimistö tilattu yksittäiskappaleina kulutajahintaan — sarjatuotannon hinta/saatavuus eri toimittajalta <span class="open">avoin</span>.</p>
+        </div>
+        <div class="riskcard">
+          <span class="sev low">Matala</span>
+          <h4>IP67 vs. IP68 -ristiriita tuotesivulla</h4>
+          <p>Myyntiotsikko ja speksitaulukko ovat ristiriidassa — tarkistettava suoraan myyjältä ennen ulkoasennuslupausta asiakkaalle.</p>
+        </div>
+        <div class="riskcard">
+          <span class="sev med">Keski</span>
+          <h4>Kausiluonteisuus seura-asiakkailla</h4>
+          <p>Seurat voivat haluta vuokrata vain kauden ajaksi (esim. touko–syyskuu jalkapallo) — kuukausivuokramalli pitää tukea myös lyhytaikaisia/kausisopimuksia, mikä vaikuttaa katelaskelmaan.</p>
+        </div>
+        <div class="riskcard">
+          <span class="sev med">Keski</span>
+          <h4>Kuntien kilpailutusvelvoite</h4>
+          <p>Ks. <a href="#asiakkaat">kohdeasiakkaat</a> — 60 000 € kynnysarvon ylittävä sopimus pakottaa avoimen kilpailutuksen, hidastaa kauppaa merkittävästi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiekartta">
+      <div class="section-label"><span>09 — Tiekartta</span><span>Tähän mennessä ja seuraavaksi</span></div>
+      <h2>Tekninen pohja on pidemmällä kuin liiketoiminta</h2>
+      <div class="roadmap">
+        <div class="rstep done">
+          <div class="when">Tehty</div>
+          <h4>Firmware ja TOTP-logiikka varmennettu simulaattorissa ja oikealla C6-laudalla</h4>
+          <p>Wiegand/TOTP/rele-ketju toimii esp32sim:ssä; relee-tilan ja boottauksen vahvistettu JTAG:lla oikealla ESP32-C6:lla.</p>
+        </div>
+        <div class="rstep done">
+          <div class="when">Tehty</div>
+          <h4>Fyysisen laatikon suunnittelu ja ostoslista</h4>
+          <p>Mitat, leikkuulista ja 11-vaiheinen kokoamisohje valmiina; lukon ja näppäimistön jännite/virrankulutus mitattu oikealta laitteelta.</p>
+        </div>
+        <div class="rstep">
+          <div class="when">Seuraavaksi</div>
+          <h4>Releen tasomuunnos/ajuri suunniteltuna ja rakennettuna</h4>
+          <p>Viimeinen tunnettu tekninen esteenä sarjatuotannolle ennen ensimmäistä pilottia.</p>
+        </div>
+        <div class="rstep">
+          <div class="when">Seuraavaksi</div>
+          <h4>Yhtiön perustaminen</h4>
+          <p>Perustajat, omistusosuudet ja hallitus päätetty — YTJ-ilmoitus.</p>
+        </div>
+        <div class="rstep">
+          <div class="when">Myöhemmin</div>
+          <h4>Ensimmäinen pilotti: yksi seura, Taso 2</h4>
+          <p>Matalin riski, nopein päätös — todentaa kokoonpano, asennus ja huoltoprosessi käytännössä.</p>
+        </div>
+        <div class="rstep">
+          <div class="when">Myöhemmin</div>
+          <h4>Ensimmäinen kuntapilotti kynnysarvon alle</h4>
+          <p>Yksi tai muutama kaappi, ei kilpailutusvelvoitetta — referenssi isommalle kuntamyynnille.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="avoimet">
+      <div class="section-label"><span>10 — Avoimet päätökset</span><span>Tarvitaan seuraavaksi sinulta</span></div>
+      <h2>Mitä tarvitaan täyttämään <span class="open">avoin</span>-kohdat</h2>
+      <ul class="checklist">
+        <li><span class="box"></span><span>Lukon + näppäimistön + salvan + kontrollerin todelliset tilaushinnat (AliExpress-tilausvahvistuksista)</span></li>
+        <li><span class="box"></span><span>YEL vai TyEL omistajan palkalle — vahvistus tilitoimistolta (ks. <a href="#kannattavuus">kannattavuus</a>)</span></li>
+        <li><span class="box"></span><span>Oma kotikunnan veroprosentti ja kirkollisvero-tilanne tarkkaa palkkalaskelmaa varten</span></li>
+        <li><span class="box"></span><span>Kokoonpanotyön arvioitu tuntimäärä ja -hinta per kaappi</span></li>
+        <li><span class="box"></span><span>Lajikohtaiset välinelistat ja -hinnat Tason 3 paketteihin (jalkapallo, yleisurheilu, muut)</span></li>
+        <li><span class="box"></span><span>Perustajat, omistusosuudet, hallitus</span></li>
+        <li><span class="box"></span><span>Rahoitustarve ja -lähde (omat varat, pankkilaina, Business Finland/ELY-avustus)</span></li>
+        <li><span class="box"></span><span>Ensimmäinen kohdeseura/-kunta pilotille</span></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Urheilulaatikko Oy · toimintasuunnitelman luonnos</span>
+      <span>Ei lopullinen, ei julkinen jakelumateriaali</span>
+    </footer>
+
+  </div>
+</div>

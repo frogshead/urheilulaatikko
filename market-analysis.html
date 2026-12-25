@@ -1,0 +1,525 @@
+<!doctype html>
+<title>Lukkomarkkinakatsaus</title>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --paper:#f6f3ec;
+  --paper-raised:#fbf9f4;
+  --ink:#1e2a35;
+  --ink-soft:#56636f;
+  --ink-faint:#8b94a0;
+  --rule:#dcd4c3;
+  --rule-strong:#c7bca4;
+  --accent:#2f6e8e;
+  --accent-ink:#1f5674;
+  --accent-soft:#e3ecee;
+  --brass:#a9702f;
+  --brass-soft:#f1e4d1;
+  --good:#3f7a5c;
+  --shadow: 0 1px 2px rgba(30,42,53,0.06), 0 8px 24px -12px rgba(30,42,53,0.12);
+}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141a1f;
+    --paper-raised:#1b2227;
+    --ink:#e7e4db;
+    --ink-soft:#a9b0b6;
+    --ink-faint:#707a81;
+    --rule:#2d3640;
+    --rule-strong:#3c4650;
+    --accent:#7bb8d4;
+    --accent-ink:#9ccbe3;
+    --accent-soft:#1d2d33;
+    --brass:#d6a260;
+    --brass-soft:#2c2419;
+    --good:#7bbf9c;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141a1f;
+  --paper-raised:#1b2227;
+  --ink:#e7e4db;
+  --ink-soft:#a9b0b6;
+  --ink-faint:#707a81;
+  --rule:#2d3640;
+  --rule-strong:#3c4650;
+  --accent:#7bb8d4;
+  --accent-ink:#9ccbe3;
+  --accent-soft:#1d2d33;
+  --brass:#d6a260;
+  --brass-soft:#2c2419;
+  --good:#7bbf9c;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+}
+
+*{box-sizing:border-box;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{ background:var(--accent-soft); }
+
+.page{
+  max-width:860px;
+  margin:0 auto;
+  padding:3.2rem 1.5rem 5rem;
+}
+
+h1,h2,h3{
+  font-family:'Spectral', Georgia, serif;
+  text-wrap:balance;
+  color:var(--ink);
+  font-weight:600;
+}
+
+/* ---------- masthead ---------- */
+.masthead{
+  border-top:3px solid var(--ink);
+  border-bottom:1px solid var(--rule-strong);
+  padding:1.4rem 0 1.8rem;
+  margin-bottom:2.6rem;
+}
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.72rem;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--brass);
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  margin-bottom:0.9rem;
+}
+.masthead h1{
+  font-size:2.15rem;
+  line-height:1.15;
+  margin:0 0 0.5rem;
+  letter-spacing:-0.01em;
+}
+.masthead .sub{
+  font-size:1.05rem;
+  color:var(--ink-soft);
+  max-width:640px;
+  margin:0;
+}
+.masthead .meta{
+  margin-top:1.1rem;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.78rem;
+  color:var(--ink-faint);
+  display:flex;
+  gap:1.4rem;
+  flex-wrap:wrap;
+}
+
+/* ---------- summary panel ---------- */
+.tldr{
+  background:var(--paper-raised);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--accent);
+  border-radius:3px;
+  padding:1.3rem 1.5rem;
+  margin:0 0 2.8rem;
+  box-shadow:var(--shadow);
+}
+.tldr p.lbl{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.72rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--accent-ink);
+  margin:0 0 0.7rem;
+}
+.tldr ul{ margin:0; padding-left:1.2rem; }
+.tldr li{ margin-bottom:0.55rem; }
+.tldr li:last-child{ margin-bottom:0; }
+
+/* ---------- section scaffolding ---------- */
+section{ margin-bottom:3.2rem; }
+.section-label{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.74rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--brass);
+  border-bottom:1px solid var(--rule-strong);
+  padding-bottom:0.5rem;
+  margin-bottom:1.2rem;
+  display:flex;
+  justify-content:space-between;
+}
+h2{ font-size:1.5rem; margin:0 0 0.9rem; }
+h3{ font-size:1.12rem; margin:1.6rem 0 0.6rem; color:var(--accent-ink); }
+p{ margin:0 0 1rem; max-width:68ch; }
+.lede{ color:var(--ink-soft); max-width:62ch; font-size:1rem; }
+
+/* ---------- tables ---------- */
+.tablewrap{ overflow-x:auto; margin:1.1rem 0 1.6rem; border:1px solid var(--rule); border-radius:4px; }
+table{ border-collapse:collapse; width:100%; min-width:620px; font-size:0.86rem; }
+caption{ display:none; }
+th,td{ padding:0.6rem 0.8rem; text-align:left; border-bottom:1px solid var(--rule); vertical-align:top; }
+thead th{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.68rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  background:var(--paper-raised);
+  white-space:nowrap;
+}
+tbody tr:last-child td{ border-bottom:none; }
+tbody tr:hover{ background:var(--accent-soft); }
+td.num, th.num{ font-family:'IBM Plex Mono', monospace; font-variant-numeric:tabular-nums; white-space:nowrap; }
+td.tag{ white-space:nowrap; }
+.pill{
+  display:inline-block;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.66rem;
+  letter-spacing:0.04em;
+  padding:0.15rem 0.5rem;
+  border-radius:99px;
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+  white-space:nowrap;
+}
+.pill.brass{ background:var(--brass-soft); color:var(--brass); }
+
+/* ---------- gap callout ---------- */
+.gap{
+  background:var(--brass-soft);
+  border:1px solid var(--rule-strong);
+  border-radius:4px;
+  padding:1.2rem 1.4rem;
+  margin:1.4rem 0;
+}
+.gap p.lbl{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.72rem;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--brass);
+  margin:0 0 0.5rem;
+}
+.gap p:last-child{ margin-bottom:0; }
+
+/* ---------- chart ---------- */
+.chart-card{
+  background:var(--paper-raised);
+  border:1px solid var(--rule);
+  border-radius:6px;
+  padding:1.4rem 1.2rem 1rem;
+  margin:1.4rem 0 1.8rem;
+  box-shadow:var(--shadow);
+}
+.chart-card h3{ margin-top:0; }
+.chart-caption{ font-size:0.82rem; color:var(--ink-faint); margin-top:0.6rem; }
+.legend{ display:flex; gap:1.2rem; flex-wrap:wrap; font-size:0.78rem; color:var(--ink-soft); margin-top:0.8rem; }
+.legend span.sw{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:0.4rem; vertical-align:middle; }
+.overflow-chart{ overflow-x:auto; }
+
+/* ---------- positioning list ---------- */
+.diffgrid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0.9rem;
+  margin:1.2rem 0 1.6rem;
+}
+@media (min-width:600px){ .diffgrid{ grid-template-columns:1fr 1fr; } }
+.diffcard{
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:1rem 1.1rem;
+  background:var(--paper-raised);
+}
+.diffcard h4{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.74rem;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  color:var(--accent-ink);
+  margin:0 0 0.5rem;
+}
+.diffcard p{ margin:0; font-size:0.88rem; color:var(--ink-soft); }
+
+/* ---------- sources ---------- */
+.sources{ font-size:0.86rem; }
+.sources ol{ padding-left:1.3rem; }
+.sources li{ margin-bottom:0.45rem; color:var(--ink-soft); }
+.sources a{ color:var(--accent-ink); text-decoration:underline; text-decoration-color:var(--rule-strong); }
+
+footer{
+  border-top:1px solid var(--rule);
+  padding-top:1.2rem;
+  margin-top:2rem;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:0.72rem;
+  color:var(--ink-faint);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:0.5rem;
+}
+
+a{ color:var(--accent-ink); }
+
+@media (prefers-reduced-motion: no-preference){
+  section{ animation:rise 0.4s ease-out both; }
+}
+@keyframes rise{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+</style>
+
+<div class="page">
+
+  <div class="masthead">
+    <div class="eyebrow"><span>Urheilulaatikko — sisäinen katsaus</span><span>Markkina-analyysi</span></div>
+    <h1>Kuka muu lukitsee yhteiskäyttöisen urheiluvälineen ilman nettiyhteyttä ja kuukausimaksua?</h1>
+    <p class="sub">Vertailu offline-TOTP-lukkoprojektin lähimpiin kilpailijoihin: kulutustason älylukot, kaupalliset itsenäiset näppäimistölukot, TOTP-tunnistevälineet ja Suomen lukitusmarkkinan kaksi isoa toimijaa.</p>
+    <div class="meta"><span>22.11.2026</span><span>Laajuus: globaali + Suomi</span><span>8 kategoriaa, 13 verrokkia</span></div>
+  </div>
+
+  <div class="tldr">
+    <p class="lbl">Yhteenveto</p>
+    <ul>
+      <li><strong>Ei yhtä suoraa kilpailijaa löytynyt.</strong> Kulutuslukot (igloohome, Noke, Tapplock, August) ratkaisevat jaetun pääsyn, mutta nojaavat pilvipalveluun ja/tai kuukausimaksuun. Kaupalliset offline-näppäimistöt (Schlage CO-200, DKS 1515) toimivat ilman nettiä, mutta maksavat 300–1300 $ per ovi ja eivät integroidu seurahallinnon tunnistukseen.</li>
+      <li><strong>Suomessa iLOQ ja Abloy Pulse hallitsevat</strong> taloyhtiö- ja kiinteistölukitusta energiaa keräävällä, paristottomalla teknologialla — teknisesti lähellä "ei nettiä lukolla" -periaatetta, mutta hinnoittelu (~700–1000 € per piste) ja suljettu ekosysteemi kohdistuvat kiinteistöihin, ei seurojen välinevuoroihin.</li>
+      <li><strong>Kuntien liikuntavälinelainaamot toimivat yhä henkilökunnan/kirjastokortin varassa</strong> — ei yhtään löydettyä esimerkkiä automatisoidusta, miehittämättömästä lainauksesta Suomessa. Tämä on aukko, ei vain hintakilpailu.</li>
+      <li><strong>Seurahallinta (Suomisport, myclub, Nimenhuuto) on erillinen kerros</strong> jäsenrekisteriä ja maksuja, ei lukkoja — ja Suomisport kasvattaa osuuttaan Nimenhuutoa vastaan. Tämä on juuri se tunnistuskerros, jota Urheilulaatikon on tarkoitus hyödyntää Keycloakin kautta.</li>
+    </ul>
+  </div>
+
+  <section>
+    <div class="section-label"><span>01 — Globaali markkina</span><span>Kulutus &amp; kaupallinen</span></div>
+    <h2>Neljä eri tapaa ratkaista "jaettu avain"</h2>
+    <p class="lede">Globaalisti jaetun/miehittämättömän pääsyn ongelmaan on neljä toisistaan poikkeavaa vastausta: kulutustason Bluetooth-lukot tilaajamaksulla, vuokraus- ja varastobisnekseen rakennetut sovelluslukot, teollisuuden itsenäiset näppäimistölukot ja kapea TOTP-laitekategoria, joka on lähinnä tätä projektia teknisesti.</p>
+
+    <h3>Kulutustason älylukot ja -riippulukot</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Tuote</th><th>Yhteys</th><th class="num">Hinta</th><th>Toistuva maksu</th><th>Huomio</th></tr></thead>
+        <tbody>
+          <tr><td>igloohome Padlock-sarja</td><td class="tag"><span class="pill">Bluetooth + PIN</span></td><td class="num">83–185 $</td><td class="num">0–5 $/kk/lukko</td><td>algoPIN™ toimii offline, mutta koodien generointi ja hallinta edellyttävät pilvitiliä. Oma "Sports Facilities" -ratkaisu olemassa.</td></tr>
+          <tr><td>Noke-lukot</td><td class="tag"><span class="pill">Bluetooth-sovellus</span></td><td class="num">—</td><td class="num">6–15 $/kk tai 10–15 % vuokrasta</td><td>Rakennettu self-storage-vuokraukseen; liiketoimintamalli on tilauspohjainen, ei laitemyynti.</td></tr>
+          <tr><td>Tapplock One+</td><td class="tag"><span class="pill">Sormenjälki/BT</span></td><td class="num">89–179 $</td><td class="num">0 $</td><td>Kuluttajariippulukko, ei hallintakerrosta usealle käyttäjälle ilman sovellusta.</td></tr>
+          <tr><td>Master Lock Vault Enterprise</td><td class="tag"><span class="pill">Bluetooth-sovellus</span></td><td class="num">168–308 $</td><td class="num">0 $ (ei kuukausimaksua)</td><td>Ei tilauspakkoa, mutta avaus edellyttää aina puhelinta lähietäisyydellä.</td></tr>
+          <tr><td>August / Danalock V3</td><td class="tag"><span class="pill">WiFi/BT-sovellus</span></td><td class="num">150–267 $</td><td class="num">0–osittain</td><td>Kotioveen suunniteltu retrofit, ei tarkoitettu usean käyttäjän jaettuun kalustoon.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Kaupalliset itsenäiset (offline) näppäimistölukot</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Tuote</th><th>Yhteys</th><th class="num">Hinta</th><th>Toistuva maksu</th><th>Huomio</th></tr></thead>
+        <tbody>
+          <tr><td>Schlage CO-100 / CO-200</td><td class="tag"><span class="pill brass">Täysin offline</span></td><td class="num">190–1340 $</td><td class="num">0 $</td><td>PC-ohjelmoitava, ei vaadi verkkoa käytön aikana — mutta hinta ja kiinteistölukko-mitoitus kohdistuu kiinteistöihin, ei DIY-kaappiin.</td></tr>
+          <tr><td>DoorKing (DKS) 1515 -sarja</td><td class="tag"><span class="pill brass">Täysin offline</span></td><td class="num">303–562 $</td><td class="num">0 $</td><td>Portti/aitakäyttöön suunniteltu itsenäinen näppäimistö, 400 koodin kapasiteetti, valinnainen älypuhelinsovellus.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>TOTP-pohjaiset tunnistevälineet (lähin tekninen sukulainen)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Tuote</th><th>Yhteys</th><th class="num">Hinta</th><th>Huomio</th></tr></thead>
+        <tbody>
+          <tr><td>Microcosm c300 (OATH TOTP, näppäimistöllä)</td><td class="tag"><span class="pill brass">Täysin offline</span></td><td class="num">10–14 £/kpl</td><td>Juuri RFC 6238 -periaatteella toimiva PIN-generaattori — mutta on <em>pelkkä tunniste</em>, ei lukkoa tai relettä: ei ratkaise itse oven avausta.</td></tr>
+          <tr><td>Rax-Tech OTP-näppäimistö (Intia)</td><td class="tag"><span class="pill brass">Offline-tilassa</span></td><td class="num">~85 € (100 kpl erä)</td><td>Tallentaa 100 OTP:tä ja ohjaa relettä — rakenteellisesti lähimpänä tätä projektia, mutta suljettu, ei avoimen lähdekoodin laite, ja tilattava 100 kpl erissä.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Avoimen lähdekoodin DIY-projektit</h3>
+    <p>GitHubista löytyy useita ESP32 + Wiegand -yhdistelmiä (<code>ESP32-RFID</code>, <code>DoorSim</code>) ja erillisiä offline-OTP-lukkoprototyyppejä, mutta yksikään löydetty projekti ei yhdistä <em>Wiegand-näppäimistöä</em>, <em>RFC 6238 -TOTP:tä</em> ja <em>relelähtöä</em> samassa, nimenomaan jaetulle urheiluvälineistölle suunnitellussa, dokumentoidussa paketissa. Lähimmät osuvat vain yhteen kolmesta palasesta.</p>
+  </section>
+
+  <section>
+    <div class="section-label"><span>02 — Suomen markkina</span><span>Lukitus &amp; seurahallinto</span></div>
+    <h2>Kaksi vahvaa kiinteistöpelaajaa, ei yhtään välinelainaamoa</h2>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Toimija</th><th>Teknologia</th><th class="num">Hinta</th><th>Kohde</th></tr></thead>
+        <tbody>
+          <tr><td>iLOQ</td><td class="tag">Energiaa kerääjä, paristoton sylinteri</td><td class="num">~330–430 €/sylinteri, ~500 €/v lisenssi</td><td>Taloyhtiöt, kiinteistöt — iso esimerkkijärjestelmä ~25 000 €</td></tr>
+          <tr><td>Abloy Pulse</td><td class="tag">Avaimen liike-energialla toimiva lukko</td><td class="num">avain 29 €, lukko ~690 €, sarja ~290 €</td><td>Taloyhtiöt: asunto, varasto, kerhohuone, sauna samalla avaimella</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gap">
+      <p class="lbl">Havaittu aukko</p>
+      <p>Haettuja kuntien liikuntavälinelainaamoja (Eurajoki, Rääkkylä, Uusikaupunki, Siikajoki, Inari, Kustavi, Helsingin Varaamo) yhdistää yksi asia: lainaus tapahtuu kirjastokortilla tai henkilökunnan kautta aukioloaikoina, ei miehittämättömästi. Helsingin Varaamo-palvelussa osa tiloista ei edes tarjoa lukittavia kaappeja — käyttäjä tuo ja vastaa omista välineistään. Kumpikaan iLOQ tai Abloy Pulse ei ole hinnoiteltu tai markkinoitu tähän käyttötapaukseen; molemmat ovat kiinteistön koko lukitusjärjestelmän korvaajia, ei yksittäisen välinekaapin ratkaisuja.</p>
+    </div>
+
+    <h3>Seurahallinta-alustat: tunnistuskerros, ei lukko</h3>
+    <p>Suomisport, myclub ja Nimenhuuto hoitavat jäsenrekisteriä, maksuja ja tapahtumahallintaa — eivät lukitusta. Löydetyt esimerkit (Naispurjehtijat ry, Helsingin Taitoluisteluakatemia) osoittavat seurojen siirtyvän Nimenhuudosta Suomisportiin, mikä vahvistaa Suomisportin asemaa todennäköisimpänä OIDC-integraation kohteena tälle projektille: seuran jäsenrekisteri jo tietää, kuka saa PIN-koodin, Urheilulaatikon ei tarvitse rakentaa sitä itse.</p>
+  </section>
+
+  <section>
+    <div class="section-label"><span>03 — Asemointi</span><span>Hinta × verkkoriippuvuus</span></div>
+    <h2>Tyhjä nurkka: täysin offline, kertakustanteinen, avoin</h2>
+    <p class="lede">Kartta on suuntaa-antava asemointi, ei mitattu hintasuora — pisteiden sijainti perustuu yllä olevien taulukoiden tietoihin. Pystyakseli on hankintahintaluokka, vaaka-akseli kuvaa riippuvuutta pilvestä/sovelluksesta <em>käytön hetkellä</em>, ei asennusvaiheessa.</p>
+
+    <div class="chart-card">
+      <h3>Hankintahinta vs. verkkoriippuvuus käytön hetkellä</h3>
+      <div class="overflow-chart">
+        <svg viewBox="0 0 760 480" width="100%" style="min-width:600px" role="img" aria-label="Nelikenttäkartta: pystyakselilla hankintahintaluokka edullisesta kalliiseen, vaaka-akselilla riippuvuus pilvestä tai sovelluksesta käytön hetkellä täysin offlinesta pilviriippuvaiseen. Pisteet: Urheilulaatikko ja Microcosm c300 vasemmassa alakulmassa (edullinen, offline); iLOQ, Abloy Pulse, Schlage CO-200, DKS 1515 vasemmassa yläkulmassa (kallis, offline); igloohome keskellä; Noke, August, Danalock, Tapplock ja Master Lock Vault oikealla (sovellusriippuvainen).">
+          <!-- fonts -->
+          <defs>
+            <style>
+              .ax-label{ font-family:'IBM Plex Mono', monospace; font-size:11px; fill:var(--ink-faint); }
+              .ax-title{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.04em; fill:var(--ink-soft); }
+              .pt-label{ font-family:'IBM Plex Sans', sans-serif; font-size:12px; fill:var(--ink); }
+              .pt-sub{ font-family:'IBM Plex Mono', monospace; font-size:10px; fill:var(--ink-faint); }
+            </style>
+          </defs>
+
+          <!-- plot area 70,30 to 720,420 -->
+          <rect x="70" y="30" width="650" height="390" fill="none" stroke="var(--rule)" stroke-width="1"/>
+          <line x1="395" y1="30" x2="395" y2="420" stroke="var(--rule)" stroke-dasharray="3 4"/>
+          <line x1="70" y1="225" x2="720" y2="225" stroke="var(--rule)" stroke-dasharray="3 4"/>
+
+          <!-- axis titles -->
+          <text x="395" y="452" text-anchor="middle" class="ax-title">RIIPPUVUUS PILVESTÄ / SOVELLUKSESTA KÄYTÖN HETKELLÄ →</text>
+          <text x="70" y="18" class="ax-label">Täysin offline</text>
+          <text x="690" y="18" text-anchor="end" class="ax-label">Pilvi / BT-sovellus pakollinen</text>
+
+          <text x="-225" y="40" transform="rotate(-90)" class="ax-title">← HANKINTAHINTALUOKKA</text>
+          <text x="48" y="36" text-anchor="end" class="ax-label">Kallis</text>
+          <text x="48" y="420" text-anchor="end" class="ax-label">Edullinen</text>
+
+          <!-- quadrant hint labels -->
+          <text x="100" y="52" class="ax-label" font-style="italic" fill="var(--brass)">harva nurkka</text>
+
+          <!-- points: (x in 0..10 -> 90..700, y price 0..10 cheap..expensive -> 405..45) -->
+          <!-- iLOQ -->
+          <circle cx="120" cy="75" r="7" fill="var(--brass)"/>
+          <text x="134" y="72" class="pt-label">iLOQ</text>
+          <text x="134" y="86" class="pt-sub">~690–1000 €/piste</text>
+
+          <!-- Abloy Pulse -->
+          <circle cx="150" cy="105" r="7" fill="var(--brass)"/>
+          <text x="164" y="102" class="pt-label">Abloy Pulse</text>
+          <text x="164" y="116" class="pt-sub">avain 29 € · lukko ~690 €</text>
+
+          <!-- Schlage -->
+          <circle cx="160" cy="150" r="7" fill="var(--ink-soft)"/>
+          <text x="174" y="147" class="pt-label">Schlage CO-200</text>
+          <text x="174" y="161" class="pt-sub">190–1340 $</text>
+
+          <!-- DKS -->
+          <circle cx="155" cy="195" r="7" fill="var(--ink-soft)"/>
+          <text x="169" y="192" class="pt-label">DKS 1515</text>
+          <text x="169" y="206" class="pt-sub">303–562 $</text>
+
+          <!-- Rax-Tech -->
+          <circle cx="130" cy="340" r="7" fill="var(--ink-soft)"/>
+          <text x="144" y="337" class="pt-label">Rax-Tech OTP</text>
+          <text x="144" y="351" class="pt-sub">~85 € (100 kpl erä)</text>
+
+          <!-- Microcosm -->
+          <circle cx="95" cy="385" r="7" fill="var(--ink-soft)"/>
+          <text x="109" y="382" class="pt-label">Microcosm c300</text>
+          <text x="109" y="396" class="pt-sub">10–14 £ — ei relettä</text>
+
+          <!-- igloohome -->
+          <circle cx="330" cy="330" r="7" fill="var(--accent)"/>
+          <text x="344" y="327" class="pt-label">igloohome</text>
+          <text x="344" y="341" class="pt-sub">83–185 $ + 0–5 $/kk</text>
+
+          <!-- Master Lock Vault -->
+          <circle cx="470" cy="300" r="7" fill="var(--accent)"/>
+          <text x="484" y="297" class="pt-label">Master Lock Vault</text>
+          <text x="484" y="311" class="pt-sub">168–308 $, ei kk-maksua</text>
+
+          <!-- August/Danalock -->
+          <circle cx="520" cy="335" r="7" fill="var(--accent)"/>
+          <text x="534" y="332" class="pt-label">August / Danalock</text>
+          <text x="534" y="346" class="pt-sub">150–267 $</text>
+
+          <!-- Tapplock -->
+          <circle cx="540" cy="365" r="7" fill="var(--accent)"/>
+          <text x="554" y="362" class="pt-label">Tapplock One+</text>
+          <text x="554" y="376" class="pt-sub">89–179 $</text>
+
+          <!-- Noke -->
+          <circle cx="610" cy="355" r="7" fill="var(--accent)"/>
+          <text x="624" y="352" class="pt-label">Noke</text>
+          <text x="624" y="366" class="pt-sub">6–15 $/kk tilaus</text>
+
+          <!-- Urheilulaatikko -->
+          <circle cx="92" cy="400" r="9" fill="var(--paper)" stroke="var(--good)" stroke-width="3"/>
+          <circle cx="92" cy="400" r="3" fill="var(--good)"/>
+          <text x="108" y="397" class="pt-label" font-weight="600" fill="var(--good)">Urheilulaatikko</text>
+          <text x="108" y="411" class="pt-sub">DIY-BOM, 0 €/kk, avoin lähdekoodi</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><span class="sw" style="background:var(--brass)"></span>Suomen kiinteistölukitus</span>
+        <span><span class="sw" style="background:var(--ink-soft)"></span>Kaupallinen/niche offline</span>
+        <span><span class="sw" style="background:var(--accent)"></span>Kulutus-/pilvilukko</span>
+        <span><span class="sw" style="background:var(--good)"></span>Tämä projekti</span>
+      </div>
+      <p class="chart-caption">Vasen alakulma — halpa ja täysin offline — on käytännössä tyhjä: Microcosm ei ohjaa relettä, Rax-Tech vaatii 100 kpl -erän ja on suljettu laite. Urheilulaatikko on ainoa löydetty ratkaisu, joka yhdistää relettä ohjaavan offline-TOTP-lukituksen, kertakustanteisen DIY-hintaluokan ja avoimen lähdekoodin.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label"><span>04 — Erot kilpailijoihin</span><span>Miksi tämä rako on auki</span></div>
+    <div class="diffgrid">
+      <div class="diffcard">
+        <h4>Ei kuukausimaksua eikä pilvitiliä</h4>
+        <p>igloohome ja Noke edellyttävät jatkuvaa pilvitiliä koodien hallintaan; Urheilulaatikon TOTP-koodi lasketaan paikallisesti lukolla ja palvelimella — koko tapahtuma toimii, vaikka nettiyhteys katkeaisi lukolta pysyvästi.</p>
+      </div>
+      <div class="diffcard">
+        <h4>Murto-osa kiinteistölukituksen hinnasta</h4>
+        <p>iLOQ ja Abloy Pulse hinnoittelevat satoja euroja per piste, koska ne on suunniteltu korvaamaan koko talon lukitus. Yksittäiseen välinekaappiin se on ylimitoitettu — DIY-komponenteilla kokoonpano on murto-osa tästä.</p>
+      </div>
+      <div class="diffcard">
+        <h4>Valmis tunnistusintegraatio seuroille</h4>
+        <p>Yksikään löydetty lukkovalmistaja ei integroidu Suomisportin, myclubin tai Nimenhuudon jäsenrekisteriin. Keycloak-pohjainen kirjautuminen tekee PIN:n myöntämisestä seuran olemassa olevan jäsenyyden jatkeen, ei erillistä hallintaa.</p>
+      </div>
+      <div class="diffcard">
+        <h4>Avoin lähdekoodi, ei lukittu ekosysteemiin</h4>
+        <p>Kaikki löydetyt verrokit — kulutuslukoista iLOQ:iin — ovat suljettuja, valmistajan oman sovelluksen tai lisenssin takana. Komponentit (ESP32-C6, Wiegand-näppäimistö, rele) ja ohjelmisto ovat vapaasti korvattavissa ja tarkastettavissa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sources">
+    <div class="section-label"><span>Lähteet</span><span>Haut tehty 2026-11-22</span></div>
+    <ol>
+      <li><a href="https://www.igloohome.co/solutions/sports-facilities">igloohome — Self-Serve Sports Facility Smart Locks</a></li>
+      <li><a href="https://www.igloohome.co/pricing">igloohome — Smart Lock &amp; Access Control Pricing</a></li>
+      <li><a href="https://butterflymx.com/blog/igloohome-review/">ButterflyMX — igloohome Review: Models, Pricing, Pros &amp; Cons</a></li>
+      <li><a href="https://www.masterlocklatinamerica.com/solutions/vault">Master Lock — Access Management Solutions (Vault)</a></li>
+      <li><a href="https://www.thelocksource.com/collections/smart-locks-master-lock-vault-enterprise-lock-and-lockboxes-include-no-4400-no-5440-for-personal-use-and-the-no-4400ent-and-no-5440ent-for-business-use/black">The Lock Source — Master Lock Vault Enterprise pricing</a></li>
+      <li><a href="https://www.microcosm.com/it-security-hardware/oath-otp-authentication-tokens">Microcosm — OATH/TOTP Authentication Tokens</a></li>
+      <li><a href="https://www.microcosm.co.uk/order/product.php?ProductID=352">Microcosm — c300 Keypad Authentication Token</a></li>
+      <li><a href="https://gatedepot.com/doorking-1515-stand-alone-keypads-w-smart-open-app">GateDepot — DoorKing 1515 Stand-Alone Keypads</a></li>
+      <li><a href="https://www.gokeyless.com/products/schlage-co200cy50kprho-electronic-lock-with-lockdown">GoKeyless — Schlage CO-200 Electronic Keypad Lock</a></li>
+      <li><a href="https://zensupply.com/shop-by-brand/schlage-electronics/electronic-locks/">ZenSupply — Schlage Electronics CO-100/CO-200 series</a></li>
+      <li><a href="https://www.opticsplanet.com/tapplock-one-plus-smart-fingerprint-padlocks.html">OpticsPlanet — Tapplock One+ pricing</a></li>
+      <li><a href="https://www.indiamart.com/proddetail/access-otp-keypad-with-ethernet-communication-23727464933.html">IndiaMART — Rax-Tech Access OTP Keypad</a></li>
+      <li><a href="https://github.com/nechry/DoorSim">GitHub — nechry/DoorSim, ESP32 Wiegand Access Control</a></li>
+      <li><a href="https://github.com/pvtex/esp32-rfid">GitHub — pvtex/esp32-rfid</a></li>
+      <li><a href="https://www.abloy.com/global/fi/documents/tuotteet/esitteet/abloy-pulse/ABLOY_PULSE_Esite.pdf">Abloy — PULSE-esite</a></li>
+      <li><a href="http://downshiftaaminen.blogspot.com/2023/04/abloy-pulse-lukitusjarjestelma.html">Downshiftaus — Abloy Pulse taloyhtiössä, kokemus ja hinnat</a></li>
+      <li><a href="https://liikunta.hel.fi/fi/articles/ajankohtaista/lisaa-koulujen-liikuntatiloja-varaamon-valikoimaan">Helsinki liikkuu — Varaamo-palvelun liikuntatilat</a></li>
+      <li><a href="https://varaamo.hel.fi/reservation-unit/139">Varaamo — Pikku Huopalahden nuorisotalo</a></li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Urheilulaatikko · sisäinen markkinakatsaus</span>
+    <span>Ei julkinen jakelumateriaali</span>
+  </footer>
+
+</div>

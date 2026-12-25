@@ -66,6 +66,13 @@ Tasomuunnin D0/D1:n ja GPIO2/GPIO3:n väliin on siis **pakollinen**, ei enää
 vain varotoimi — ks. `lock-client/README.md`:n "Known limitations" tarkasta
 kytkentäsuosituksesta (valmis 2-kanavainen 5V↔3,3V-tasomuunninmoduuli).
 
+**Näppäimistön tehonkulutus levossa on mitattu: ~0,3W** (12V:llä ≈ 25mA) —
+lähellä mutta hieman alle myyjän speksin ~30mA (0,36W), odotetusti levossa
+pienempi kuin aktiivinen/taustavalaistu tila. Käytä tätä 12V-syötön
+mitoituksessa yhdessä salvan käynnistysvirran (1,1A, vain avauksen aikana)
+kanssa; jatkuva kokonaiskulutus on käytännössä vain näppäimistön ~0,3W,
+koska salpa vetää virtaa vain lukon ollessa auki.
+
 Lukon **NC-versio on fail-secure**: salpa pysyy lukossa ilman virtaa ja avautuu
 vain kun ohjaimelta tulee virta — säilytyslaatikkoon oikea valinta, koska
 sähkökatko ei itsestään avaa lukkoa. Kontrollerin lukon relelähtö (max 3A)
@@ -90,23 +97,32 @@ flashattu, ks. alla).
 
 ### Ohjainelektroniikka
 
-| Tuote | Malli | Tekniset tiedot |
-|---|---|---|
-| Kehityslauta / mikro-ohjain (`lock-client`) | ESP32-C6-DevKitC-1 | ESP32-C6-WROOM-1(U)-moduuli (RISC-V RV32IMAC, yksiydin), Wi-Fi 6 (2,4 GHz) + Bluetooth 5 (LE) + IEEE 802.15.4 (Zigbee/Thread), 8 MB SPI-flash, sisäänrakennettu osoitettava RGB-LED (GPIO8) ja BOOT-nappi, useimmat I/O-pinnit header-riveillä molemmin puolin, sopii breadboardille/jumpperijohdoilla prototypointiin. Ei Li-Ion-latauspiiriä (aiemmin harkitulla ESP32-C3-DevKit-RUST-2:lla oli). |
+| Tuote | Malli | Tekniset tiedot | Linkki |
+|---|---|---|---|
+| Kehityslauta / mikro-ohjain (`lock-client`) | ESP32-C6-DevKitC-1 | ESP32-C6-WROOM-1(U)-moduuli (RISC-V RV32IMAC, yksiydin), Wi-Fi 6 (2,4 GHz) + Bluetooth 5 (LE) + IEEE 802.15.4 (Zigbee/Thread), 8 MB SPI-flash, sisäänrakennettu osoitettava RGB-LED (GPIO8) ja BOOT-nappi, useimmat I/O-pinnit header-riveillä molemmin puolin, sopii breadboardille/jumpperijohdoilla prototypointiin. Ei Li-Ion-latauspiiriä (aiemmin harkitulla ESP32-C3-DevKit-RUST-2:lla oli). | — |
+| Logiikkatasomuunnin, D0/D1:lle | 4-kanavainen kaksisuuntainen, BSS138-pohjainen | LV 1,8V asti, HV 10V asti, 10kΩ ylösvetovastukset valmiina kortilla, sopii avoin kollektori -signaaleille (I2C-tyyppinen). Tarvitaan 2/4 kanavaa (D0, D1), 2 jää varalle. | [Electrokit](https://www.electrokit.com/en/nivaomvandlare-4-kanaler-bidirektionell-1) |
+| Reaaliaikakello (RTC) | DS1302 SPI-moduuli (Waveshare) | Käyttöjännite 2,0–5,5V (syötettynä 3,3V:lla logiikkataso seuraa Vcc:tä, ei vaadi tasomuunninta), 3-/4-johtiminen sarjaliitäntä, CR1220-paristovarmistus, <1mW ylläpitokulutus. **Huom:** tarkista tämän tietyn breakout-kortin oma piirikaavio/VCC-pinni ennen kytkentää — jotkin DS1302-kortit on johdotettu vain 5V:lle, vaikka itse piiri kestäisi 3,3V:n. | [Electrokit](https://www.electrokit.com/en/real-time-clock-rtc-spi-ds1302) |
 
 Integroitu Wi-Fi ja BLE kattavat kaksi README:n kolmesta mainitusta
 koodinvälitystavasta (näppäimistön lisäksi) samalla laudalla, jos niitä
 halutaan käyttää myöhemmin.
 
 Wiegand-linjojen (D0/D1, **mitattu +5V**, ks. alla) liittäminen ESP32-C6:n
-3,3V GPIO:hin vaatii tasomuuntimen — malli (2-kanavainen 5V↔3,3V-moduuli)
-valittu, ei vielä tilattu/rakennettu. Releen (12V puolella) tasomuunnin/ajuri
-on edelleen täysin auki — ei vielä valittu, lisätään ostoslistaan kun
-piirikaavio on suunniteltu. D0/D1/rele on kytketty GPIO2/GPIO3/GPIO10:een —
-näitä valittaessa
+3,3V GPIO:hin vaatii tasomuuntimen — malli valittu ja linkitetty yllä
+(4-kanavainen BSS138-pohjainen, kaksisuuntainen), ei vielä tilattu.
+Releen (12V puolella) tasomuunnin/ajuri on edelleen täysin auki — ei vielä
+valittu, lisätään ostoslistaan kun piirikaavio on suunniteltu. D0/D1/rele on
+kytketty GPIO2/GPIO3/GPIO10:een — näitä valittaessa
 piti erityisesti välttää C6:n strapping-/JTAG-/USB-/UART-pinnejä (GPIO4-9,
 12-13, 15-17), jotka estäisivät käynnistymisen tai veisivät sarjakonsolin;
 ks. `lock-client/firmware/src/main.rs`:n kommentti täydestä listasta.
+
+**RTC lisäys (DS1302) ratkaisisi README:n tunnetun avoimen kohdan "ei
+pysyvää aikalähdettä"** — tarvitaan koska TOTP riippuu kellonajasta eikä
+ESP32-C6:lla ole paristovarmistettua reaaliaikakelloa sisäänrakennettuna.
+Syötettynä 3,3V:lla moduuli ei tarvitse tasomuunninta, koska DS1302:n oma
+logiikkataso seuraa sen Vcc:tä (toisin kuin Wiegand-keypad, jonka
+ylösvetovastus on kiinteästi keypadin omaan 5V-syöttöön sidottu).
 
 **Kokonaisarvio muu materiaali (ilman lukkoa ja elektroniikkaa):** ~60–90 €
 Lukko, näppäimistö ja kehityslauta on jo hankittu erikseen, hinta ei sisälly

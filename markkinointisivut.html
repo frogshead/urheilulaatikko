@@ -1,0 +1,388 @@
+<!doctype html>
+<title>Urheilulaatikko</title>
+<meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#0b0f13;
+  --bg-raised:#121820;
+  --bg-raised2:#17202a;
+  --ink:#eef1f0;
+  --ink-soft:#9fb0b6;
+  --ink-faint:#64737a;
+  --line:#232d36;
+  --line-soft:#1b242c;
+  --accent:#ffb545;
+  --accent-ink:#ffd089;
+  --accent2:#49d6a0;
+  --accent2-ink:#8fe9c4;
+  --accent-soft:rgba(255,181,69,0.12);
+  --accent2-soft:rgba(73,214,160,0.12);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 24px 60px -24px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;}
+html{ color-scheme: dark; }
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'IBM Plex Sans', system-ui, sans-serif;
+  line-height:1.55; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(255,181,69,0.07), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(73,214,160,0.05), transparent 60%);
+  background-attachment:fixed;
+}
+::selection{ background:var(--accent-soft); color:var(--accent-ink); }
+a{ color:var(--accent-ink); text-decoration:none; }
+h1,h2,h3{ font-family:'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight:700; text-wrap:balance; letter-spacing:0.01em; color:var(--ink); line-height:1.05; }
+.mono{ font-family:'IBM Plex Mono', monospace; }
+.eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:0.74rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:0.8rem; display:flex; align-items:center; gap:0.5rem; }
+.eyebrow::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px 2px var(--accent-soft); }
+
+.wrap{ max-width:1120px; margin:0 auto; padding:0 1.5rem; }
+
+/* ---- nav ---- */
+header.nav{ position:sticky; top:0; z-index:40; background:rgba(11,15,19,0.78); backdrop-filter:blur(10px); border-bottom:1px solid var(--line-soft); }
+header.nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding:0.9rem 1.5rem; }
+.logo{ font-family:'Big Shoulders Display', sans-serif; font-weight:800; font-size:1.25rem; letter-spacing:0.01em; color:var(--ink); display:flex; align-items:baseline; gap:0.2rem; }
+.logo .dim{ color:var(--ink-faint); font-weight:600; }
+.logo .dot{ color:var(--accent); }
+.navlinks{ display:flex; gap:1.8rem; font-size:0.86rem; color:var(--ink-soft); }
+.navlinks a:hover{ color:var(--ink); }
+@media (max-width:680px){ .navlinks{ display:none; } }
+.btn{ font-family:'IBM Plex Sans', sans-serif; font-weight:600; font-size:0.86rem; padding:0.6rem 1.15rem; border-radius:6px; border:1px solid transparent; cursor:pointer; display:inline-flex; align-items:center; gap:0.5rem; transition:transform .15s ease, box-shadow .15s ease; }
+.btn-primary{ background:var(--accent); color:#1a1205; box-shadow:0 0 0 0 rgba(255,181,69,0.5); }
+.btn-primary:hover{ transform:translateY(-1px); box-shadow:0 8px 20px -6px rgba(255,181,69,0.5); }
+.btn-ghost{ border-color:var(--line); color:var(--ink); }
+.btn-ghost:hover{ border-color:var(--accent); color:var(--accent-ink); }
+
+/* ---- hero ---- */
+.hero{ padding:4.2rem 0 4rem; display:grid; grid-template-columns:1fr; gap:3rem; align-items:center; }
+@media (min-width:920px){ .hero{ grid-template-columns:1.15fr 1fr; } }
+.hero h1{ font-size:clamp(2.2rem, 4.4vw, 3.4rem); margin:0 0 1.1rem; }
+.hero h1 em{ font-style:normal; color:var(--accent); }
+.hero p.lede{ font-size:1.08rem; color:var(--ink-soft); max-width:46ch; margin:0 0 1.6rem; }
+.hero-ctas{ display:flex; gap:0.8rem; flex-wrap:wrap; margin-bottom:1.6rem; }
+.hero-stats{ display:flex; gap:1.6rem; flex-wrap:wrap; font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--ink-faint); }
+.hero-stats b{ color:var(--accent2-ink); font-weight:600; }
+
+/* ---- device widget ---- */
+.device-card{ position:relative; background:linear-gradient(160deg, var(--bg-raised2), var(--bg-raised)); border:1px solid var(--line); border-radius:18px; padding:2rem 1.8rem 1.7rem; box-shadow:var(--shadow); max-width:380px; margin:0 auto; }
+.device-card::before{ content:""; position:absolute; inset:0; border-radius:18px; background:linear-gradient(160deg, rgba(255,255,255,0.05), transparent 40%); pointer-events:none; }
+.device-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:1.3rem; }
+.device-label{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-faint); }
+.led{ width:8px; height:8px; border-radius:50%; background:var(--accent2); box-shadow:0 0 8px 2px var(--accent2-soft); }
+.screen{ background:#060908; border:1px solid var(--line); border-radius:10px; padding:1.4rem 1rem; display:flex; flex-direction:column; align-items:center; gap:0.9rem; }
+.ring-wrap{ position:relative; width:84px; height:84px; }
+.ring-wrap svg{ transform:rotate(-90deg); }
+.ring-bg{ fill:none; stroke:#1d2a27; stroke-width:5; }
+.ring-fg{ fill:none; stroke:var(--accent2); stroke-width:5; stroke-linecap:round; filter:drop-shadow(0 0 4px rgba(73,214,160,0.6)); }
+.ring-wrap .lock-ico{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.2rem; color:var(--accent2-ink); }
+.digits{ display:flex; gap:0.35rem; font-family:'IBM Plex Mono', monospace; font-size:1.9rem; font-weight:600; font-variant-numeric:tabular-nums; color:var(--accent2-ink); text-shadow:0 0 12px rgba(73,214,160,0.45); }
+.digits span{ display:inline-block; min-width:1ch; transition:transform .25s ease, opacity .25s ease; }
+.digits .grp{ display:flex; gap:0.08rem; }
+.digit-sep{ width:10px; }
+.screen .caption{ font-family:'IBM Plex Mono', monospace; font-size:0.66rem; color:var(--ink-faint); text-align:center; }
+.device-foot{ display:flex; justify-content:space-between; margin-top:1.3rem; font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color:var(--ink-faint); }
+.device-foot b{ color:var(--ink-soft); }
+
+/* ---- sections generic ---- */
+section{ padding:4.2rem 0; border-top:1px solid var(--line-soft); }
+section h2{ font-size:clamp(1.6rem,3vw,2.1rem); margin:0 0 0.8rem; max-width:24ch; }
+section p.sub{ color:var(--ink-soft); max-width:58ch; margin:0 0 2.2rem; font-size:1rem; }
+
+.reveal{ opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.visible{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){ .reveal{ opacity:1; transform:none; transition:none; } }
+
+/* ---- problem cards ---- */
+.cards3{ display:grid; grid-template-columns:1fr; gap:1.1rem; }
+@media (min-width:760px){ .cards3{ grid-template-columns:repeat(3,1fr); } }
+.pcard{ background:var(--bg-raised); border:1px solid var(--line); border-radius:12px; padding:1.5rem 1.4rem; }
+.pcard .tag{ font-family:'IBM Plex Mono', monospace; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-ink); background:var(--accent-soft); display:inline-block; padding:0.2rem 0.55rem; border-radius:99px; margin-bottom:0.8rem; }
+.pcard h3{ font-family:'IBM Plex Sans',sans-serif; font-size:1.05rem; font-weight:600; margin:0 0 0.5rem; }
+.pcard p{ font-size:0.9rem; color:var(--ink-soft); margin:0; }
+
+/* ---- how it works ---- */
+.steps{ display:grid; grid-template-columns:1fr; gap:0; position:relative; }
+@media (min-width:860px){ .steps{ grid-template-columns:repeat(4,1fr); } }
+.step{ position:relative; padding:0 1rem 0 0; }
+.step .num{ font-family:'Big Shoulders Display',sans-serif; font-size:2.6rem; font-weight:800; color:var(--line); -webkit-text-stroke:1px var(--accent); -webkit-text-fill-color:transparent; margin-bottom:0.6rem; display:block; }
+.step h4{ font-size:1rem; font-weight:600; margin:0 0 0.4rem; color:var(--ink); font-family:'IBM Plex Sans',sans-serif; }
+.step p{ font-size:0.86rem; color:var(--ink-soft); margin:0; }
+.step::after{ content:""; position:absolute; top:1.3rem; right:-0.6rem; width:1.2rem; height:1px; background:var(--line); }
+@media (max-width:859px){ .step::after{ display:none; } .step{ padding-bottom:1.6rem; border-bottom:1px solid var(--line-soft); margin-bottom:1rem; } .step:last-child{ border-bottom:none; } }
+.step:last-child::after{ display:none; }
+
+/* ---- mission band ---- */
+.mission{ border-left:3px solid var(--accent2); padding:0.2rem 0 0.2rem 1.8rem; max-width:62ch; }
+.mission h2{ margin:0 0 0.9rem; }
+.mission p{ color:var(--ink-soft); font-size:1.05rem; margin:0; }
+
+/* ---- tiers ---- */
+.tiers{ display:grid; grid-template-columns:1fr; gap:1.1rem; }
+@media (min-width:760px){ .tiers{ grid-template-columns:repeat(3,1fr); } }
+.tier{ background:var(--bg-raised); border:1px solid var(--line); border-radius:14px; padding:1.6rem 1.4rem; transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.tier:hover{ transform:translateY(-4px); border-color:var(--accent); box-shadow:0 16px 40px -20px rgba(255,181,69,0.35); }
+.tier.highlight{ border-color:var(--accent2); position:relative; }
+.tier.highlight::before{ content:"Suositelluin"; position:absolute; top:-0.65rem; left:1.3rem; background:var(--accent2); color:#06241a; font-family:'IBM Plex Mono', monospace; font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase; padding:0.2rem 0.6rem; border-radius:99px; }
+.tier .name{ font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:0.6rem; }
+.tier .price{ font-family:'Big Shoulders Display', sans-serif; font-size:2.1rem; font-weight:700; color:var(--ink); margin-bottom:0.2rem; }
+.tier .price small{ font-family:'IBM Plex Mono', monospace; font-size:0.74rem; color:var(--ink-faint); font-weight:400; }
+.tier p.desc{ font-size:0.86rem; color:var(--ink-soft); margin:0 0 1rem; }
+.tier ul{ margin:0; padding-left:0; list-style:none; font-size:0.86rem; color:var(--ink-soft); display:flex; flex-direction:column; gap:0.45rem; }
+.tier li::before{ content:"—"; color:var(--accent2); margin-right:0.5rem; }
+
+/* ---- compare ---- */
+.compare-list{ display:grid; grid-template-columns:1fr; gap:0.9rem; }
+.crow{ display:grid; grid-template-columns:1.2fr 0.8fr; gap:1rem; align-items:center; padding:1rem 1.2rem; background:var(--bg-raised); border:1px solid var(--line); border-radius:10px; }
+.crow .who{ font-weight:600; font-size:0.95rem; }
+.crow .who span{ display:block; font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-faint); font-weight:400; margin-top:0.2rem; }
+.crow .verdict{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; text-align:right; color:var(--ink-soft); }
+.crow.us{ border-color:var(--accent2); background:linear-gradient(90deg, var(--accent2-soft), transparent); }
+.crow.us .verdict{ color:var(--accent2-ink); font-weight:600; }
+
+/* ---- pilot CTA ---- */
+.pilot-box{ background:linear-gradient(135deg, var(--bg-raised2), var(--bg-raised)); border:1px solid var(--line); border-radius:18px; padding:2.6rem 2rem; text-align:center; position:relative; overflow:hidden; }
+.pilot-box::before{ content:""; position:absolute; width:400px; height:400px; background:radial-gradient(circle, rgba(255,181,69,0.12), transparent 70%); top:-150px; right:-120px; }
+.pilot-box h2{ margin:0 auto 0.7rem; }
+.pilot-box p{ color:var(--ink-soft); max-width:46ch; margin:0 auto 1.6rem; }
+.pilot-ctas{ display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap; }
+
+footer{ border-top:1px solid var(--line-soft); padding:2.4rem 0; }
+footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.82rem; color:var(--ink-faint); }
+footer a{ color:var(--ink-faint); }
+footer a:hover{ color:var(--ink); }
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="logo">URHEILU<span class="dot">·</span><span class="dim">LAATIKKO</span></div>
+    <nav class="navlinks">
+      <a href="#ongelma">Ongelma</a>
+      <a href="#miten-toimii">Miten toimii</a>
+      <a href="#hinnoittelu">Hinnoittelu</a>
+      <a href="#pilotti">Pilotti</a>
+    </nav>
+    <a class="btn btn-primary" href="#pilotti">Varaa esittely</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">Enemmän toistoja · omaehtoiseen harjoitteluun</div>
+      <h1>Omaehtoinen treeni ei saisi kaatua <em>lukittuun varastoon</em></h1>
+      <p class="lede">Kun välineet ovat kentän laidalla ja aukeavat omalla koodilla, harjoittelu alkaa silloin kun pelaaja ehtii. Useampi pallo laatikossa tarkoittaa enemmän toistoja per treeni — ei jonottamista yhden pallon takana.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#pilotti">Hae pilottikumppaniksi</a>
+        <a class="btn btn-ghost" href="#miten-toimii">Katso miten toimii</a>
+      </div>
+      <div class="hero-stats">
+        <span><b>24/7</b> pääsy välineisiin</span>
+        <span><b>0</b> avainta jaettavana</span>
+        <span><b>enemmän</b> toistoja per treeni</span>
+      </div>
+    </div>
+    <div class="hero-device">
+      <div class="device-card">
+        <div class="device-top">
+          <span class="device-label">URH-01 · kontrolleri</span>
+          <span class="led" id="led"></span>
+        </div>
+        <div class="screen">
+          <div class="ring-wrap">
+            <svg width="84" height="84" viewBox="0 0 84 84">
+              <circle class="ring-bg" cx="42" cy="42" r="36"/>
+              <circle class="ring-fg" id="ring" cx="42" cy="42" r="36" stroke-dasharray="226.08" stroke-dashoffset="0"/>
+            </svg>
+            <div class="lock-ico">🔒</div>
+          </div>
+          <div class="digits" id="digits" aria-label="Esimerkki TOTP-koodi">
+            <span class="grp"><span>4</span><span>8</span><span>2</span></span>
+            <span class="digit-sep"></span>
+            <span class="grp"><span>9</span><span>1</span><span>3</span></span>
+          </div>
+          <div class="caption">havainnollistava — oikea koodi vaihtuu 30 s välein</div>
+        </div>
+        <div class="device-foot">
+          <span>D0/D1 Wiegand</span>
+          <span><b>RELE</b> → salpa auki</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ongelma">
+    <div class="wrap reveal">
+      <div class="eyebrow">Ongelma</div>
+      <h2>Toistot jäävät tekemättä, kun välineet ovat lukkojen takana</h2>
+      <p class="sub">Omaehtoinen harjoittelu on halvin tapa nostaa urheilun tasoa — mutta se edellyttää, että välineisiin pääsee käsiksi silloin kun pelaaja ehtii, ja että niitä on riittävästi.</p>
+      <div class="cards3">
+        <div class="pcard">
+          <span class="tag">Pelaaja</span>
+          <h3>Treeni jää väliin, kun varasto on kiinni</h3>
+          <p>Omaehtoinen harjoittelu tapahtuu iltaisin, viikonloppuisin ja ohjattujen treenien ulkopuolella — juuri silloin kun avaimellinen henkilö ei ole paikalla.</p>
+        </div>
+        <div class="pcard">
+          <span class="tag">Harjoittelun laatu</span>
+          <h3>Yksi pallo = vähän toistoja</h3>
+          <p>Kun laatikossa on useampi pallo, toistojen määrä moninkertaistuu: ei hakureissuja, ei jonottamista, ei odottelua vuorosta.</p>
+        </div>
+        <div class="pcard">
+          <span class="tag">Vapaaehtoiset</span>
+          <h3>Avainten ja koodien häslääminen</h3>
+          <p>Seuratoimijat ovat yleensä vapaaehtoisia. Avainten jakaminen, koodien vaihtaminen ja niiden perässä juokseminen on työtä, joka ei kuulu kenellekään.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="missio">
+    <div class="wrap reveal">
+      <div class="mission">
+        <div class="eyebrow">Miksi tämä on olemassa</div>
+        <h2>Tavoite on nostaa suomalaisen urheilun tasoa — toisto kerrallaan</h2>
+        <p>Huipulle ei päästä pelkillä ohjatuilla treeneillä. Ratkaiseva ero tehdään niissä tunneissa, jotka pelaaja treenaa omasta tahdostaan — ja juuri ne tunnit ovat tällä hetkellä kiinni siitä, kenellä sattuu olemaan avain. Me poistamme sen esteen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="miten-toimii">
+    <div class="wrap reveal">
+      <div class="eyebrow">Miten toimii</div>
+      <h2>Pelaaja avaa itse — kukaan ei jaa avaimia</h2>
+      <p class="sub">Seuran jäsenyys riittää. Vapaaehtoisten ei tarvitse jakaa, vaihtaa tai muistaa mitään — eikä lukko tarvitse nettiyhteyttä toimiakseen.</p>
+      <div class="steps">
+        <div class="step"><span class="num">01</span><h4>Pelaaja kirjautuu</h4><p>Omilla seuratunnuksillaan (Suomisport/myclub) — ei erillistä käyttäjähallintaa seuralle.</p></div>
+        <div class="step"><span class="num">02</span><h4>Saa oman koodin</h4><p>Kertakäyttöinen, 30 sekuntia voimassa oleva PIN. Ei jaettua koodia, joka vuotaa eteenpäin.</p></div>
+        <div class="step"><span class="num">03</span><h4>Näppäilee laatikolle</h4><p>Toimii vaikka kentällä ei olisi verkkoa lainkaan — koodi tarkistetaan paikallisesti.</p></div>
+        <div class="step"><span class="num">04</span><h4>Treenaa ja sulkee</h4><p>Laatikko lukkiutuu itsestään. Seuraava käyttäjä saa oman koodinsa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hinnoittelu">
+    <div class="wrap reveal">
+      <div class="eyebrow">Hinnoittelu</div>
+      <h2>Kolme tasoa, ei alkuinvestointia seuralle</h2>
+      <p class="sub">Vuokramalli — laitteisto pysyy meidän omistuksessamme ja huolto sisältyy hintaan, jotta vapaaehtoisille ei jää ylläpitovastuuta.</p>
+      <div class="tiers">
+        <div class="tier">
+          <div class="name">Taso 1 — Lukko</div>
+          <div class="price">19–29 €<small>/kk</small></div>
+          <p class="desc">Avaa omaehtoisen käytön varastoon, joka teillä on jo olemassa.</p>
+          <ul>
+            <li>Ei enää avainten jakamista</li>
+            <li>Pääsy jäsenyyden perusteella</li>
+            <li>Ei vaadi uutta rakennetta</li>
+          </ul>
+        </div>
+        <div class="tier highlight">
+          <div class="name">Taso 2 — Laatikko</div>
+          <div class="price">39–59 €<small>/kk</small></div>
+          <p class="desc">Välineet siirtyvät kentän laidalle — sinne missä treenataan.</p>
+          <ul>
+            <li>Säänkestävä, ulkokäyttöön (100×50×50 cm)</li>
+            <li>Tilaa useammalle pallolle</li>
+            <li>Huolto sisältyy</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <div class="name">Taso 3 — Varusteltu</div>
+          <div class="price">69–129 €<small>/kk</small></div>
+          <p class="desc">Välineet valmiina ja riittävinä määrinä — maksimi toistoja per treeni.</p>
+          <ul>
+            <li>Jalkapallo: useampi pallo + tötsät</li>
+            <li>Yleisurheilu: kuulat + keihäät</li>
+            <li>Kuluneiden välineiden uusiminen sisältyy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vertailu">
+    <div class="wrap reveal">
+      <div class="eyebrow">Miksi ei nykyisillä keinoilla</div>
+      <h2>Avainnippu, jaettu koodi tai älylukko — jokainen kaatuu johonkin</h2>
+      <div class="compare-list">
+        <div class="crow"><div class="who">Avain vapaaehtoisella <span>nykytila useimmissa seuroissa</span></div><div class="verdict">Treeni vain kun hän ehtii paikalle</div></div>
+        <div class="crow"><div class="who">Yksi jaettu koodi kaikille <span>vaihdetaan harvoin, jos koskaan</span></div><div class="verdict">Vuotaa eteenpäin, ei jäljitettävissä</div></div>
+        <div class="crow"><div class="who">Kulutusälylukot <span>igloohome, Noke, Tapplock</span></div><div class="verdict">Vaatii pilvitilin ja puhelimen</div></div>
+        <div class="crow"><div class="who">Kiinteistölukot <span>iLOQ, Abloy Pulse</span></div><div class="verdict">~700–1000 €/piste</div></div>
+        <div class="crow us"><div class="who">Urheilulaatikko</div><div class="verdict">Oma koodi jäsenyydellä · ei häsläämistä</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pilotti">
+    <div class="wrap reveal">
+      <div class="pilot-box">
+        <div class="eyebrow" style="justify-content:center">Pilotti</div>
+        <h2>Etsimme seuroja, jotka haluavat lisää toistoja</h2>
+        <p>Rajattu, matalan kynnyksen pilotti yhdelle joukkueelle tai kentälle — katsotaan yhdessä, kuinka paljon omaehtoinen harjoittelu lisääntyy kun välineet ovat saatavilla. Ei pitkäaikaissitoumusta.</p>
+        <div class="pilot-ctas">
+          <a class="btn btn-primary" href="mailto:pilotti@urheilulaatikko.fi">Ota yhteyttä: pilotti@urheilulaatikko.fi</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Urheilulaatikko</span>
+    <span><a href="#ongelma">Ongelma</a> · <a href="#miten-toimii">Miten toimii</a> · <a href="#hinnoittelu">Hinnoittelu</a> · <a href="#pilotti">Pilotti</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, {threshold:0.15});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  // TOTP demo widget
+  var ring = document.getElementById('ring');
+  var digitsWrap = document.getElementById('digits');
+  var led = document.getElementById('led');
+  var CIRC = 2 * Math.PI * 36;
+  var CYCLE = 8000; // demo pacing, real product is 30s
+  var start = Date.now();
+
+  function randCode(){
+    var n = Math.floor(Math.random()*1000000).toString().padStart(6,'0');
+    return n;
+  }
+  function renderDigits(code){
+    var spans = digitsWrap.querySelectorAll('.grp span');
+    for(var i=0;i<6;i++){ spans[i].textContent = code[i]; }
+  }
+  renderDigits(randCode());
+
+  function tick(){
+    var elapsed = (Date.now() - start) % CYCLE;
+    var frac = elapsed / CYCLE;
+    if(!reduceMotion){
+      ring.setAttribute('stroke-dashoffset', (CIRC * frac).toFixed(1));
+    }
+    if(elapsed < 60){
+      renderDigits(randCode());
+      led.style.opacity = 0.3;
+      setTimeout(function(){ led.style.opacity = 1; }, 150);
+    }
+    requestAnimationFrame(tick);
+  }
+  if(!reduceMotion){ requestAnimationFrame(tick); }
+})();
+</script>

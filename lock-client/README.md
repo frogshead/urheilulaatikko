@@ -236,13 +236,20 @@ they are never treated as a digit or as a wildcard match.
 
 ## Known limitations (first pass — see the parts list for more)
 
-- **No persistent time source.** The ESP32-C6 has no battery-backed RTC, and
-  this project deliberately has no network time sync (the lock must work with
-  no internet connection at all). `firmware::clock::SystemClock` reconstructs
-  "now" as *build time + time since this boot* — a power loss resets the
-  clock to when the firmware was compiled, not flashed or booted. A real
-  deployment needs either a battery-backed RTC module or a provisioning step
-  that sets the correct time on every boot.
+- **No persistent time source, fix selected but not yet built.** The ESP32-C6
+  has no battery-backed RTC, and this project deliberately has no network
+  time sync (the lock must work with no internet connection at all).
+  `firmware::clock::SystemClock` reconstructs "now" as *build time + time
+  since this boot* — a power loss resets the clock to when the firmware was
+  compiled, not flashed or booted. **Fix:** a DS1302 SPI RTC module (CR1220
+  battery backup, <1mW retention draw) — see the parts list
+  (`plywood-box/laatikko-ohje-ja-ostoslista.md`) for the linked product.
+  Its own supply range is 2.0–5.5V, so powered from the ESP32-C6's 3.3V rail
+  its logic I/O follows that same 3.3V and needs **no level shifter** —
+  unlike the keypad's D0/D1 below, whose pull-up is fixed to the keypad's own
+  5V supply regardless of what powers the ESP32. Still worth checking the
+  specific breakout board's own schematic/VCC pin before wiring: some DS1302
+  modules hardwire 5V on-board even though the chip itself tolerates 3.3V.
 - **The secret is a compile-time placeholder.** `SECRET` in
   `firmware/src/main.rs` is a hardcoded byte string, the same kind of stub the
   very first version of this crate had. It needs to move to non-volatile
@@ -259,11 +266,16 @@ they are never treated as a digit or as a wildcard match.
   damaging the pin — so **D0/D1 must never be wired to GPIO2/GPIO3 directly**;
   doing so would almost certainly destroy those pins.
 
-  **Fix, not yet built:** a 2-channel bidirectional logic-level shifter
-  module (5V↔3.3V, the common BSS138-based hobbyist board — no resistor
-  sizing needed) between D0/D1 and GPIO2/GPIO3, HV side to the keypad, LV
-  side to the ESP32, one shared ground across the whole circuit. An
-  opto-isolator per line (e.g. PC817) is a more robust alternative —
+  **Fix, selected but not yet built:** a 4-channel bidirectional BSS138-based
+  logic-level shifter module (LV down to 1.8V, HV up to 10V, 10kΩ pull-ups
+  on-board — no resistor sizing needed; see the parts list for the linked
+  product) between D0/D1 and GPIO2/GPIO3 (2 of its 4 channels, 2 spare), HV
+  side to the keypad, LV side to the ESP32, one shared ground across the
+  whole circuit. Open-collector signals like Wiegand's are exactly what this
+  style of level shifter is designed for (the same pull-up trick I2C uses),
+  and its rated speed (I2C/TTL serial/slow SPI <2MHz) is far above Wiegand's
+  actual bit timing (tens-of-µs pulses, ms between bits), so no speed concern
+  either. An opto-isolator per line (e.g. PC817) is a more robust alternative —
   galvanically separates the keypad's externally-wired 12V circuit from the
   board's 3.3V logic — and is now buildable with real numbers (5V idle, open-
   collector sink) instead of a guess, if the extra isolation is wanted. The
